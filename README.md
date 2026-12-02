@@ -61,6 +61,8 @@ Thử ngay trên clip tổng hợp: `python3 -m svmlab.synthetic --out data/synt
 
 Mỗi lệnh có `--help`. Thêm `--json file.json` để lấy số liệu thô.
 
+> **ID track sau khi export:** CVAT đánh lại ID track từ 0 mỗi lần export, nên ID trong file pre-label gốc và trong file export khác nhau. Script ghép track theo vị trí và lớp, không theo ID, nên số đếm không đổi. Khi ghi track vào báo cáo, Phiếu QC 2 hay CR form, dùng ID trong **file export** đang nộp và kèm frame (vd. `#3 traffic_sign f15`) để người khác tìm lại trong CVAT.
+
 ### Đọc chỉ số
 
 | Chỉ số | Ngưỡng |
