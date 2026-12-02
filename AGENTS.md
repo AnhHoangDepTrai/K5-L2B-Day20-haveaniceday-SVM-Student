@@ -11,6 +11,7 @@ check file formats, but must not fabricate annotation results or agreement numbe
 - Run `python3 scripts/selftest.py` and `python3 -m unittest discover -s tests -t .` after any change to `svmlab/`.
 - Report every conclusion with a number (the rubric deducts 5 points per unsupported conclusion).
 - Keep Rule IDs (`R-<GROUP>-<n>`) identical across edge_cases.csv, CR forms, changelog, qc2_sheet.csv.
+- Derive the team's clips with `python3 -m svmlab.session assign --team <team> --code <code> --pool data/clips --out submission/session.md` using the session code the coach announces at the start of the lab (never earlier). Only those clips are graded.
 - Write decisions as icon + word: `✓ Release`, `⏸ Hold`, `↻ Rework` (never colour alone).
 
 ## Do not
@@ -20,6 +21,7 @@ check file formats, but must not fabricate annotation results or agreement numbe
 - Do not add `*.xml` to `.gitignore`: CVAT exports are part of the submission.
 - Do not invent agreement numbers, QC counts or pre-label rates; run the scripts on real exports.
 - Do not change a guideline rule without a CR form (−5 points).
+- Do not guess, brute-force or reuse another session's code, and do not annotate before the session starts: CVAT task creation time is checked.
 
 ## Label schema (Road v2.0)
 
@@ -48,10 +50,11 @@ Kappa / α attributes: traffic_light.color, lane.style, lane.color, traffic_sign
 - QC video codes: QCV-21 ID (major), QCV-22 attribute flicker (major), QCV-23 geometry jump > 10 px (minor), QCV-24 track lifecycle (major). Day 11 codes QC1-01…QC1-12 and QC2-13…QC2-20 keep their meaning.
 - Decision rule, applied in order: ≥ 1 severe → Rework; sample < 60 → check more; major > 5% of checked labels → Rework; pending ambiguous case → Hold; else Release.
 - Label-result points (rubric item 5): F1 linear from 0.50 → 0 to 0.85 → 15.
+- Session assignment: SHA-256 of salt + session code (+ team) seeds the draw from the pre-downloaded clip pool; the overlap clip depends only on the session code (shared by the class), 6 private + 2 stretch clips depend on team + code. `session_tag` is an 8-hex hash, so the code itself is never written to the submission.
 
 ## Repo map
 
-- `svmlab/` scripts (`iaa_video`, `prelabel_acceptance`, `check_tracks`, `gold_compare`, `make_clips`, `synthetic`) and helpers.
+- `svmlab/` scripts (`iaa_video`, `prelabel_acceptance`, `check_tracks`, `gold_compare`, `make_clips`, `session`, `synthetic`) and helpers.
 - `scripts/selftest.py` end-to-end check on a synthetic clip with known answers.
 - `tests/` unit tests. `templates/` submission templates. `cvat/labels.json` CVAT raw labels.
 - `lab/AGENTS.md` lab task summary. `Rubric.md` grading. `SUBMISSION.md` how to submit.

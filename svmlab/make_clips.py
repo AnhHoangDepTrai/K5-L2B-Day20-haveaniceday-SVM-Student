@@ -1,6 +1,7 @@
 """Công cụ của coach: probe video đã làm mờ, dựng contact sheet để chọn đoạn, cắt clip 10 s ở 5 fps.
 
-Học viên không cần chạy file này: coach phát clip đã cắt bằng USB / ổ chung.
+Học viên không cần chạy file này: coach upload pool clip đã cắt để học viên tải trước buổi;
+session code đầu buổi quyết định nhóm gán clip nào (svmlab/session.py).
 Chỉ chạy trên video **đã làm mờ** khuôn mặt và biển số (lab mục 4, bước 2). Không cắt từ video thô.
 
 Chạy:

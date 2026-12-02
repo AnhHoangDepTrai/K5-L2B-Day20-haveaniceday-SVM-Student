@@ -4,8 +4,15 @@ Thư mục này **không chứa clip**. `.gitignore` chặn mọi file trong `da
 
 ## Clip của buổi lab
 
-- Coach phát clip đã làm mờ và đã cắt (10 s, 5 fps, 1280 px ngang, không âm thanh) bằng USB / ổ chung, đồng thời tải lên CVAT. Học viên **không tự tải** bộ dữ liệu gốc.
-- Mỗi nhóm: 1 overlap clip (50 frame, mọi annotator gán độc lập) + 6 clip riêng; 2 clip stretch tùy chọn, không tính điểm.
+- Coach upload **pool clip** đã làm mờ và đã cắt (10 s, 5 fps, 1280 px ngang, không âm thanh) lên thư mục chung của lớp **trước buổi**. Học viên tải cả pool về `data/clips/` để buổi lab không phụ thuộc mạng. Học viên **không tự tải** bộ dữ liệu gốc.
+- Pool có nhiều clip hơn số mỗi nhóm cần. Clip nào được chấm chỉ biết **khi coach công bố session code đầu buổi**:
+
+  ```bash
+  python3 -m svmlab.session assign --team N03 --code <SESSION_CODE> --pool data/clips --out submission/session.md
+  ```
+
+  Lệnh in 1 overlap clip (cả lớp chung một clip) + 6 clip riêng + 2 clip stretch (tùy chọn, không tính điểm) cho nhóm. Gán trước ở nhà không có lợi vì chưa biết clip nào được chấm: muốn gán trước thì phải gán cả pool. Coach nên upload pool **ít nhất gấp 3 lần** số clip mỗi nhóm cần (≥ 27 clip), vì pool càng nhỏ thì việc gán trước càng dễ. Coach còn kiểm giờ tạo task CVAT trong file export (`verify --after`). Giờ này nằm trong file XML nên sửa được, vì vậy chỉ bắt được lỗi vô ý, không phải bằng chứng chắc chắn. Rào chính vẫn là kích thước pool và IAA trên overlap clip.
+- Tải clip được phân lên CVAT, đặt tên task chứa đúng tên clip (vd. `clip_07`), để coach đối chiếu file export với bảng phân clip.
 - Ghi nguồn và giấy phép từng clip vào `templates/clip_metadata.csv` và slide.
 
 | Nguồn | Giấy phép / điều khoản | Ghi chú |

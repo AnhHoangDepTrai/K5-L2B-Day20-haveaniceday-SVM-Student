@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from svmlab import agreement, check_tracks, gold_compare, iaa_video, make_clips, prelabel_acceptance, synthetic, taxonomy  # noqa: E402
+from svmlab import agreement, check_tracks, gold_compare, iaa_video, make_clips, prelabel_acceptance, session, synthetic, taxonomy  # noqa: E402
 from svmlab.cvat_video import load  # noqa: E402
 from svmlab.matching import flicker_count  # noqa: E402
 
@@ -123,9 +123,22 @@ def synthetic_clip(tmp: Path) -> None:
     kiem("File CVAT hỏng → báo lỗi rõ, mã 2 (không traceback)", check_tracks.main([str(bad)]) == 2)
 
 
+def session_assignment() -> None:
+    print("== Phân clip theo session code ==")
+    pool = session.load_pool("20")
+    a = session.assign("N03", "DEMO2026", pool)
+    clips = [a["overlap"], *a["private"], *a["stretch"]]
+    kiem("1 overlap + 6 riêng + 2 stretch, không trùng", len(set(clips)) == 9 and len(a["private"]) == 6)
+    kiem("cùng mã nhóm + mã phiên → cùng phân clip", session.assign("n03", "demo2026", pool[::-1]) == a)
+    kiem("đổi mã phiên → đổi phân clip", session.assign("N03", "DEMO2027", pool)["private"] != a["private"])
+    overlaps = {session.assign(f"N{k:02d}", "DEMO2026", pool)["overlap"] for k in range(1, 9)}
+    kiem("cả lớp cùng overlap clip trong một phiên", len(overlaps) == 1)
+
+
 def main() -> int:
     known_answers()
     taxonomy_sync()
+    session_assignment()
     with tempfile.TemporaryDirectory() as d:
         synthetic_clip(Path(d))
     print()

@@ -1,6 +1,7 @@
 # Lab Day 20 — tóm tắt nhiệm vụ (bản cho học viên)
 
 Buổi 240′, 14:00–18:00. Nhóm 4–5 người. Mỗi nhóm: 1 overlap clip + 6 clip riêng (10 s, 5 fps, gán mọi frame).
+Clip tải trước buổi từ pool coach upload; đầu buổi coach đọc session code, nhóm chạy `python3 -m svmlab.session assign` để biết clip của mình (ghi `submission/session.md`).
 Lab không dạy lại taxonomy hay QCVN 41; trọng tâm là quy trình nhóm: thống nhất quy tắc, đo đồng thuận,
 đổi quy tắc có kiểm soát, bàn giao bằng số liệu.
 
@@ -19,7 +20,7 @@ Quy tắc buổi: (1) mọi quyết định về quy tắc phải ghi lại; (2)
 | Task | Thời gian | Việc | Đầu ra | Script hỗ trợ |
 |---|---|---|---|---|
 | 1 Guideline v0 | 20′ | Chọn 4–5 lớp cốt lõi + lý do; 5 quy tắc video có Rule ID; gán thử 3 frame | guideline v0, edge-case log ≥ 3 dòng | `templates/guideline_v0.md` |
-| 2 Pre-label | 20′ | Chạy model trên 1 clip, review 10 track đầu: accept / edit / delete / missed | prelabel_report.md | `svmlab.prelabel_acceptance` |
+| 2 Pre-label | 20′ | Chạy model trên 1 clip riêng được phân, review 10 track đầu: accept / edit / delete / missed | prelabel_report.md | `svmlab.prelabel_acceptance` |
 | 3 Round 1 | 35′ | Gán độc lập overlap clip rồi clip riêng; giữ ID; đổi màu đèn đúng frame | export CVAT từng người | `svmlab.check_tracks` |
 | 4 IAA v0 | 20′ | F1, độ lệch polyline, kappa, α, ID switch, flicker; chọn 3 điểm thấp nhất | iaa_report.md (v0) | `svmlab.iaa_video` |
 | 5 Triage + guideline | 20′ | Phân loại A/B/C; edge-case log ≥ 5; ≥ 3 form đề xuất; v1 + changelog | edge_cases.csv, CR, changelog | `templates/` |

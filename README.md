@@ -5,7 +5,7 @@
 Dựng một quy trình gán nhãn hoàn chỉnh trên video lái xe: **pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → cập nhật guideline có kiểm duyệt → QA → quyết định ✓ Release / ⏸ Hold / ↻ Rework**.
 Chỉ gán **phần tử đường** (làn, lề, vạch dừng, vạch qua đường, vùng lái, mũi tên, chữ trên đường, đèn, biển). Không gán xe hay người.
 
-Repo cung cấp script đo (chỉ dùng thư viện chuẩn Python), template nộp bài và nhãn CVAT. Clip do coach phát, không nằm trong repo.
+Repo cung cấp script đo (chỉ dùng thư viện chuẩn Python), template nộp bài và nhãn CVAT. Clip không nằm trong repo: coach upload pool clip để tải trước buổi, và session code công bố đầu buổi quyết định nhóm gán clip nào ([data/README.md](data/README.md)).
 
 ## Chuẩn bị (5 phút, trước buổi)
 
@@ -28,6 +28,18 @@ py scripts\selftest.py
 ```
 
 Thấy `Selftest xanh` là máy sẵn sàng. Có `make` thì dùng `make setup`, `make selftest`, `make test`.
+
+Tải pool clip coach đã upload vào `data/clips/` (xem [data/README.md](data/README.md)). Chưa cần biết clip nào sẽ gán.
+
+## Đầu buổi: phân clip theo session code
+
+Coach đọc session code lúc bắt đầu buổi (không công bố trước). Mỗi nhóm chạy:
+
+```bash
+python3 -m svmlab.session assign --team N03 --code <SESSION_CODE> --pool data/clips --out submission/session.md
+```
+
+`submission/session.md` ghi mã phiên dạng băm (không lộ session code) và clip nhóm phải gán. Chỉ export từ các clip này được chấm.
 
 ## Luồng buổi lab
 
@@ -54,6 +66,7 @@ Thử ngay trên clip tổng hợp: `python3 -m svmlab.synthetic --out data/synt
 
 | Task | Lệnh | Ra |
 |---|---|---|
+| 0 Phân clip | `python3 -m svmlab.session assign --team N03 --code <SESSION_CODE> --pool data/clips --out submission/session.md` | overlap clip + 6 clip riêng + 2 stretch của nhóm |
 | 2 Pre-label | `python3 -m svmlab.prelabel_acceptance --prelabel data/synthetic/demo_clip01_model.xml --corrected data/synthetic/demo_clip01_gold.xml --model "tên model" --out prelabel_report.md` | accept / edit / delete / missed theo track |
 | 3 Kiểm track | `python3 -m svmlab.check_tracks data/synthetic/demo_clip01_binh.xml` | ứng viên QCV-21…24 (reviewer xác nhận trong CVAT) |
 | 4 IAA | `python3 -m svmlab.iaa_video data/synthetic/demo_clip01_an.xml data/synthetic/demo_clip01_binh.xml data/synthetic/demo_clip01_chi.xml --out iaa_v0.md` | F1, độ lệch polyline, kappa, α (CI 95%), ID switch, flicker |
