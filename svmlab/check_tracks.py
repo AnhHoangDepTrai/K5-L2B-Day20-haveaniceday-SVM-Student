@@ -23,7 +23,7 @@ from pathlib import Path
 
 from . import geometry, taxonomy
 from .cvat_video import CvatFormatError, Shape, Track, Video, load
-from .matching import track_flicker
+from .matching import track_flicker_frames
 
 SEVERITY = {"QCV-21": "chính", "QCV-22": "chính", "QCV-23": "nhẹ", "QCV-24": "chính"}
 
@@ -107,12 +107,11 @@ def check_fragments(v: Video, max_gap: int = 3) -> list[Finding]:
 def check_flicker(t: Track, min_run: int) -> list[Finding]:
     out = []
     for attr in taxonomy.mutable_attributes(t.label):
-        n = track_flicker(t, attr, min_run)
-        if n:
-            frames = t.frames
-            vals = [t.shapes[f].attributes.get(attr, "") for f in frames]
-            first = next((frames[k] for k in range(1, len(vals)) if vals[k] != vals[k - 1]), frames[0])
-            out.append(Finding("QCV-22", t.id, t.label, first, f"{attr} có {n} lần đổi giá trị không thật (đổi rồi đổi lại trong < {min_run} frame)"))
+        frames = track_flicker_frames(t, attr, min_run)
+        if frames:
+            locations = ", ".join(f"f{f}" for f in frames)
+            out.append(Finding("QCV-22", t.id, t.label, frames[0],
+                               f"{attr} có {len(frames)} lần nghi nhấp nháy tại {locations} (ngưỡng < {min_run} frame)"))
     return out
 
 

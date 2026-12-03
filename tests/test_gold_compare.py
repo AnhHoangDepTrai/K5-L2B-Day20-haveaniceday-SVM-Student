@@ -27,19 +27,21 @@ class TestDecision(unittest.TestCase):
 
 class TestReadQc(unittest.TestCase):
     def write(self, rows):
-        d = tempfile.mkdtemp()
-        p = Path(d) / "qc.csv"
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        p = Path(temp.name) / "qc.csv"
         with open(p, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=gc.QC_COLUMNS)
             w.writeheader()
             for r in rows:
-                w.writerow({c: r.get(c, "") for c in gc.QC_COLUMNS})
+                defaults = {"clip": "clip_01", "frame": "0", "track_id": r["label_id"][1:], "label": "traffic_light"}
+                w.writerow({c: r.get(c, defaults.get(c, "")) for c in gc.QC_COLUMNS})
         return str(p)
 
     def test_worst_severity_per_label(self):
         p = self.write([
-            {"label_id": "L1", "qc_code": "QCV-23", "severity": "nhẹ"},
-            {"label_id": "L1", "qc_code": "QCV-22", "severity": "chính"},
+            {"label_id": "L1", "qc_code": "QCV-23", "severity": "nhẹ", "rule_id": "R-GEOM-01"},
+            {"label_id": "L1", "qc_code": "QCV-22", "severity": "chính", "rule_id": "R-LIGHT-01"},
             {"label_id": "L2"},
             {"label_id": "L3", "ambiguous_pending": "yes"},
         ])
@@ -51,8 +53,9 @@ class TestReadQc(unittest.TestCase):
         self.assertEqual(len(q.unknown_severity), 1)
 
     def test_missing_column(self):
-        d = tempfile.mkdtemp()
-        p = Path(d) / "x.csv"
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        p = Path(temp.name) / "x.csv"
         p.write_text("a,b\n1,2\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             gc.read_qc(str(p))

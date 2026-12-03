@@ -4,7 +4,7 @@ Chạy:
     python3 -m svmlab.synthetic --out data/synthetic
 
 Ghi ra (mọi tọa độ tính tất định, không ngẫu nhiên):
-- demo_clip01_gold.xml   team-gold
+- demo_clip01_team-gold.xml   team-gold
 - demo_clip01_an.xml     gần như trùng gold (lệch ≤ 1 px)
 - demo_clip01_binh.xml   đèn nhấp nháy 2 đợt (= 4 lần đổi không thật), biển bị tách thành 2 track (đổi ID), làn lệch 3 px
 - demo_clip01_chi.xml    nhóm biển khác gold, thiếu crosswalk 10 frame đầu
@@ -115,13 +115,19 @@ def model_prelabel() -> Video:
 
 def qc_rows(n: int = 62, major: int = 4, severe: int = 0, ambiguous: int = 0) -> list[dict]:
     rows = []
-    for i in range(1, n + 1):
-        row = {"label_id": f"L{i:03d}", "clip": "clip_02", "frame": str((i * 7) % 50), "track_id": str(i),
-               "label": "lane", "qc_code": "", "severity": "", "rule_id": "", "ambiguous_pending": "", "note": ""}
+    clip = gold()
+    light = clip.track(3)
+    lane = clip.track(1)
+    pairs = [(lane, frame) for frame in lane.frames[:severe]] + [(light, frame) for frame in light.frames[:major]]
+    seen = {(track.id, frame) for track, frame in pairs}
+    pairs.extend((track, frame) for track in clip.tracks for frame in track.frames if (track.id, frame) not in seen)
+    for i, (track, frame) in enumerate(pairs[:n], start=1):
+        row = {"label_id": f"L{i:03d}", "clip": "clip01", "frame": str(frame), "track_id": str(track.id),
+               "label": track.label, "qc_code": "", "severity": "", "rule_id": "", "ambiguous_pending": "", "note": ""}
         if i <= severe:
             row.update(qc_code="QC1-01", severity="nặng", rule_id="R-LANE-01", note="ví dụ tổng hợp")
         elif i <= severe + major:
-            row.update(qc_code="QCV-22", severity="chính", rule_id="R-LIGHT-01", note="ví dụ tổng hợp")
+            row.update(label="traffic_light", qc_code="QCV-22", severity="chính", rule_id="R-LIGHT-01", note="ví dụ tổng hợp")
         elif i <= severe + major + ambiguous:
             row.update(ambiguous_pending="yes", note="chờ coach duyệt CR")
         rows.append(row)
@@ -139,7 +145,7 @@ def write_all(out: str | Path) -> dict[str, Path]:
     d = Path(out)
     d.mkdir(parents=True, exist_ok=True)
     files = {
-        "gold": (gold(), "demo_clip01_gold.xml"),
+        "gold": (gold(), "demo_clip01_team-gold.xml"),
         "an": (annotator_an(), "demo_clip01_an.xml"),
         "binh": (annotator_binh(), "demo_clip01_binh.xml"),
         "chi": (annotator_chi(), "demo_clip01_chi.xml"),

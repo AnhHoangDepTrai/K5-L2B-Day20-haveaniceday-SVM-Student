@@ -110,30 +110,33 @@ def runs(seq: Sequence) -> list[tuple[object, int]]:
     return [(v, n) for v, n in out]
 
 
-def changes(seq: Sequence) -> int:
-    return sum(1 for x, y in zip(seq, seq[1:]) if x != y)
+def flicker_indices(seq: Sequence, real_change_indices: Sequence[int] | None = None,
+                    min_run: int = 3) -> list[int]:
+    """Vị trí đổi giá trị sau khi loại các lần đổi thật, theo chỉ số của chuỗi.
 
-
-def estimated_real_changes(seq: Sequence, min_run: int = 3) -> int:
-    """Ước lượng số lần đổi thật: bỏ các đoạn ngắn hơn `min_run` frame, gộp đoạn kề nhau cùng giá trị,
-    rồi đếm số lần đổi còn lại."""
-    kept = [v for v, n in runs(seq) if n >= min_run]
-    return changes([v for v, _ in runs(kept)])
+    Với A A A B C C C và ngưỡng mặc định, lần đổi thật được gán ở B→C, còn A→B tính là flicker.
+    """
+    transitions = {i for i in range(1, len(seq)) if seq[i - 1] != seq[i]}
+    if real_change_indices is not None:
+        return sorted(transitions.difference(real_change_indices))
+    kept = []
+    start = 0
+    for value, length in runs(seq):
+        if length >= min_run:
+            kept.append((value, start))
+        start += length
+    real = {start for (before, _), (after, start) in zip(kept, kept[1:]) if before != after}
+    return sorted(transitions - real)
 
 
 def flicker_count(seq: Sequence, real_change_indices: Sequence[int] | None = None, min_run: int = 3) -> int:
     """Flicker = số lần thuộc tính đổi giữa hai frame liền kề mà không trùng một thay đổi thật.
 
     `real_change_indices`: vị trí (chỉ số trong chuỗi) nơi giá trị đổi thật, tức seq[i] ≠ seq[i−1].
-    Nếu không có, số lần đổi thật được ước lượng bằng `estimated_real_changes`.
+    Nếu không có, ước lượng lần đổi thật từ các đoạn kéo dài ít nhất `min_run` frame.
     Ví dụ: R,R,R,G,R,G,G,G với đổi thật ở vị trí 3 (frame thứ 4) → 3 lần đổi − 1 thật = 2.
     """
-    total = changes(seq)
-    if real_change_indices is not None:
-        real = sum(1 for i in set(real_change_indices) if 0 < i < len(seq) and seq[i] != seq[i - 1])
-    else:
-        real = estimated_real_changes(seq, min_run)
-    return max(0, total - real)
+    return len(flicker_indices(seq, real_change_indices, min_run))
 
 
 def attribute_sequence(track: Track, attr: str) -> tuple[list[int], list[str]]:
@@ -145,10 +148,11 @@ def attribute_sequence(track: Track, attr: str) -> tuple[list[int], list[str]]:
     return frames, [track.shapes[f].attributes.get(attr, "") for f in frames]
 
 
-def track_flicker(track: Track, attr: str, min_run: int = 3, real_frames: Sequence[int] | None = None) -> int:
-    """Flicker của một thuộc tính trên một track, chỉ tính cặp frame liền kề (f, f+1)."""
+def track_flicker_frames(track: Track, attr: str, min_run: int = 3,
+                         real_frames: Sequence[int] | None = None) -> list[int]:
+    """Frame chứa biến động nghi nhấp nháy, tách tại chỗ track vắng mặt."""
     frames, values = attribute_sequence(track, attr)
-    total = 0
+    result = []
     # Tách thành các đoạn frame liền nhau
     start = 0
     for k in range(1, len(frames) + 1):
@@ -157,6 +161,11 @@ def track_flicker(track: Track, attr: str, min_run: int = 3, real_frames: Sequen
             idx = None
             if real_frames is not None:
                 idx = [seg_frames.index(f) for f in real_frames if f in seg_frames]
-            total += flicker_count(seg_vals, idx, min_run)
+            result.extend(seg_frames[i] for i in flicker_indices(seg_vals, idx, min_run))
             start = k
-    return total
+    return result
+
+
+def track_flicker(track: Track, attr: str, min_run: int = 3, real_frames: Sequence[int] | None = None) -> int:
+    """Số lần nhấp nháy trên các cặp frame liền kề."""
+    return len(track_flicker_frames(track, attr, min_run, real_frames))

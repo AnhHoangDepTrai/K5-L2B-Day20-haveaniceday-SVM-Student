@@ -95,8 +95,9 @@ class TestPrelabelOcclusion(unittest.TestCase):
 
 class TestQcSheet(unittest.TestCase):
     def _write(self, rows):
-        d = tempfile.mkdtemp()
-        path = Path(d) / "qc.csv"
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        path = Path(temp.name) / "qc.csv"
         with open(path, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=gold_compare.QC_COLUMNS)
             w.writeheader()
