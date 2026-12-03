@@ -20,7 +20,7 @@ import zipfile
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 Point = tuple[float, float]
 
@@ -111,12 +111,17 @@ def _truthy(value: str | None) -> bool:
 
 def _source_filename(value: str) -> str:
     path = value.strip().replace("\\", "/")
-    if "://" in path:
-        try:
-            path = urlsplit(path).path
-        except ValueError:
-            return ""
-    return PurePosixPath(path).name
+    if "://" not in path:
+        return PurePosixPath(path).name
+    try:
+        filename = PurePosixPath(urlsplit(path).path).name
+    except ValueError:
+        return ""
+    decoded = unquote(filename)
+    # Không đưa ký tự điều khiển từ URL vào XML khi chạy scrub.
+    if not decoded.isprintable():
+        return filename
+    return PurePosixPath(decoded.replace("\\", "/")).name
 
 
 def _read_bytes(path: Path) -> bytes:

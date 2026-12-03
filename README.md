@@ -123,7 +123,7 @@ Ví dụ: 62 nhãn, 0 nặng, 4 lỗi chính → 6,5% > 5% → ↻ Rework.
 ## Nhãn CVAT
 
 1. Trong CVAT, vào **Project → Labels → Raw** và dán [cvat/labels.json](cvat/labels.json). Tạo task video riêng cho từng annotator trên overlap clip. Dùng **Track mode** để các frame của cùng phần tử có chung track ID.
-2. Đặt tên task bằng mã clip, ví dụ `clip_07`, hoặc theo tên file export. Giữ cùng tên tệp video cho các task của cùng một clip. Mở task, chọn **Actions → Export task dataset**, chọn **CVAT for video 1.1** và để **Save images** ở trạng thái tắt nếu có.
+2. Đặt tên task đúng mã clip, ví dụ `clip_07`, hoặc dùng tên tệp XML bỏ đuôi, ví dụ `N03_clip_07_an`. Giữ cùng tên tệp video cho các task của cùng một clip. Mở task, chọn **Actions → Export task dataset**, chọn **CVAT for video 1.1** và để **Save images** ở trạng thái tắt nếu có.
 3. Mở ZIP, lấy `annotations.xml` và đổi tên theo mẫu `team_clip_annotator.xml`, ví dụ `N03_clip_07_an.xml`. Dùng bí danh không dấu, viết liền như `an` hoặc `binh-02`. Lưu riêng export v0 và v1 rồi làm sạch metadata theo [hướng dẫn nộp](SUBMISSION.md#3-kiểm-trước-khi-nộp).
 
 Hỗ trợ phân biệt màu: Settings (F2) → Workspace → Always show object details, tích Label và Attributes để màu đèn hiện thành chữ.

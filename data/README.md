@@ -7,7 +7,7 @@ Thư mục này **không chứa clip**. `.gitignore` chặn mọi file trong `da
 - Trước buổi, Coach cấp một **pool ít nhất 27 clip** đã làm mờ, đã cắt (10 s, 5 fps, 1280 px ngang, 50 frame, không âm thanh) và một file `pool.txt` dùng chung. Mỗi dòng của file ghi một tên clip không có đuôi, ví dụ `clip_07`. Coach cấp thêm XML pre-label theo tên clip hoặc thông báo model, lớp nhãn và instance CVAT dùng cho [Task 2](../lab/AGENTS.md#task-2--review-pre-label-trong-cvat).
 - Tải clip về `data/clips/` và giữ nguyên tên. Đặt file Coach cấp ở `data/pool.txt`. Lệnh phân clip trong [README](../README.md#đầu-buổi-phân-clip-theo-session-code) kiểm clip đã tải với danh sách này. Nếu có báo thiếu hoặc thừa, tải lại clip thiếu hoặc chuyển clip ngoài pool sang thư mục khác rồi chạy lại.
 - Đầu buổi, Coach đọc mã phiên. Chạy lệnh phân clip để biết **1 overlap clip** dùng chung cả lớp, **6 clip riêng** và **2 clip stretch** tùy chọn. Coach có thể dùng `verify --after` để phát hiện task tạo trước giờ. Vì mốc tạo task nằm trong XML, đây chỉ là một tín hiệu kiểm lỗi.
-- Tải clip được phân lên CVAT, đặt tên task chứa đúng tên clip (vd. `clip_07`), để coach đối chiếu file export với bảng phân clip.
+- Tải clip được phân lên CVAT và [đặt tên task theo README](../README.md#nhãn-cvat), ví dụ `clip_07`. Coach dùng mã clip để đối chiếu bản xuất với bảng phân clip.
 - Sao chép `templates/clip_metadata.csv` vào `submission/`. Ghi nguồn, giấy phép và cách làm mờ hoặc bỏ âm thanh theo thông tin Coach cấp.
 
 Nếu dùng `svmlab.make_clips cut`, Coach cần cả `ffmpeg` và `ffprobe`. Công cụ chỉ lưu clip khi đo được đủ 50 frame. Nếu thiếu, chọn lại mốc bắt đầu.

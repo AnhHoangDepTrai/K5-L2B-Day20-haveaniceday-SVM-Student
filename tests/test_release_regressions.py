@@ -94,6 +94,16 @@ class ReleaseRegressionTests(unittest.TestCase):
         self.assertEqual(iaa_video.analyse(paths)["pairs"][0]["micro_f1"], 1)
         self.assertEqual(gold_compare.compare_to_gold(paths[0], paths[1:])[0]["micro_f1"], 1)
 
+    def test_iaa_accepts_same_video_filename_in_local_path_and_escaped_url(self):
+        paths = self.exports("N03_clip_07_an.xml", "N03_clip_07_binh.xml", "clip_07", "clip_07")
+        self.set_export_source(paths[0], r"C:\fixture\blurred part3.mp4")
+        self.set_export_source(paths[1], "https://example.invalid/videos/blurred%20part3.mp4?ref=fixture")
+        self.assertEqual(iaa_video.analyse(paths)["pairs"][0]["micro_f1"], 1)
+        for path in map(Path, paths):
+            self.assertTrue(cvat_video.scrub_export(path))
+            self.assertEqual(ET.parse(path).findtext("meta/task/source"), "blurred part3.mp4")
+            self.assertFalse(cvat_video.scrub_export(path))
+
     def test_same_clip_rejects_different_video_filenames_even_when_tasks_match(self):
         paths = self.exports("N03_clip_07_an.xml", "N03_clip_07_binh.xml", "clip_07", "clip_07")
         for path, extension in zip(paths, ("mp4", "mov")):
