@@ -11,8 +11,9 @@ check file formats, but must not fabricate annotation results or agreement numbe
 - Run `python3 scripts/selftest.py` and `python3 -m unittest discover -s tests -t .` after any change to `svmlab/`.
 - Report every conclusion with a number (the rubric deducts 5 points per unsupported conclusion).
 - Keep Rule IDs (`R-<GROUP>-<n>`) identical across edge_cases.csv, CR forms, changelog, qc2_sheet.csv.
-- Derive the team's clips with `python3 -m svmlab.session assign --team <team> --code <code> --pool data/clips --out submission/session.md` using the session code the coach announces at the start of the lab (never earlier). Only those clips are graded.
+- Follow the README's assignment commands with the coach's `data/pool.txt` and verify the downloaded `data/clips` against it. Use the session code announced at the start of the lab. Only assigned clips are graded.
 - Write decisions as icon + word: `✓ Release`, `⏸ Hold`, `↻ Rework` (never colour alone).
+- Follow SUBMISSION.md to scrub copied CVAT XML, generate `gold_report.md`, and check the complete package with `session verify --submission`.
 
 ## Do not
 
@@ -48,9 +49,9 @@ Kappa / α attributes: traffic_light.color, lane.style, lane.color, traffic_sign
 - ID switch: max of the two one-way counts against the other annotator; a split track counts 1, a swap counts 2. Also reported per 100 track-frames.
 - Flicker: attribute changes between adjacent frames that are not real changes (a one-frame blip = 2 changes; runs shorter than 3 frames).
 - QC video codes: QCV-21 ID (major), QCV-22 attribute flicker (major), QCV-23 geometry jump > 10 px (minor), QCV-24 track lifecycle (major). Day 11 codes QC1-01…QC1-12 and QC2-13…QC2-20 keep their meaning.
-- Decision rule, applied in order: ≥ 1 severe → Rework; sample < 60 → check more; major > 5% of checked labels → Rework; pending ambiguous case → Hold; else Release.
-- Label-result points (rubric item 5): F1 linear from 0.50 → 0 to 0.85 → 15.
-- Session assignment: SHA-256 of salt + session code (+ team) seeds the draw from the pre-downloaded clip pool; the overlap clip depends only on the session code (shared by the class), 6 private + 2 stretch clips depend on team + code. `session_tag` is an 8-hex hash, so the code itself is never written to the submission.
+- Decision rule in order: ≥ 1 valid severe → Rework; malformed QC rows → fix the sheet and rerun; < 60 distinct checked labels → check more; major > 5% of checked labels → Rework; pending ambiguous case → Hold; else Release. A checked label is identified by clip, frame and track ID in the chosen final export.
+- Label-result points (rubric item 5): F1 linear from 0.50 → 0 to 0.85 → 15; average the per-annotator scores from independent v1 exports against team-gold.
+- Session assignment: SHA-256 of salt + session code (+ team) seeds the draw from the canonical pool list. The overlap clip depends only on the session code. Six private and two stretch clips depend on team + code. `session_tag` is an 8-hex hash. The output stores this identifier and the pool fingerprint.
 
 ## Repo map
 

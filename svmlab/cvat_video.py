@@ -9,9 +9,15 @@ Script chỉ đọc file như dữ liệu, không thực thi nội dung nào tro
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import io
+import re
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -58,6 +64,8 @@ class Video:
     height: int
     n_frames: int
     tracks: list[Track] = field(default_factory=list)
+    export_id: tuple[str, str] | None = None
+    source_clip: str = ""
 
     def track(self, track_id: int) -> Track:
         for t in self.tracks:
@@ -78,7 +86,8 @@ class Video:
         return sum(len(t.shapes) for t in self.tracks)
 
     def copy(self) -> "Video":
-        return Video(self.name, self.width, self.height, self.n_frames, [t.copy() for t in self.tracks])
+        return Video(self.name, self.width, self.height, self.n_frames, [t.copy() for t in self.tracks],
+                     self.export_id, self.source_clip)
 
 
 def _parse_points(text: str) -> list[Point]:
@@ -126,8 +135,15 @@ def parse_bytes(data: bytes, source: str = "<bytes>") -> Video:
         task = root.find("meta/job")
     width = height = n_frames = 0
     name = Path(source).stem
+    export_id = None
+    source_clip = ""
     if task is not None:
         name = (task.findtext("name") or name).strip() or name
+        identifier = (task.findtext("id") or "").strip()
+        if identifier:
+            export_id = (task.tag, identifier)
+        filename = (task.findtext("source") or "").strip().replace("\\", "/")
+        source_clip = Path(filename).stem if filename else ""
         n_frames = _int(task.find("size"))
         width = _int(task.find("original_size/width"))
         height = _int(task.find("original_size/height"))
@@ -162,7 +178,7 @@ def parse_bytes(data: bytes, source: str = "<bytes>") -> Video:
         tracks.append(track)
     if n_frames <= 0:
         n_frames = max_frame + 1
-    return Video(name, width, height, n_frames, tracks)
+    return Video(name, width, height, n_frames, tracks, export_id, source_clip)
 
 
 def load(path: str | Path) -> Video:
@@ -170,6 +186,60 @@ def load(path: str | Path) -> Video:
     if not p.exists():
         raise CvatFormatError(f"không thấy file {p}")
     return parse_bytes(_read_bytes(p), p.name)
+
+
+def annotator_name(path: str | Path) -> str:
+    """Đọc bí danh ở cuối tên team_clip_annotator.xml."""
+    return Path(path).stem.rsplit("_", 1)[-1]
+
+
+def require_independent_exports(paths: list[str], videos: list[Video]) -> None:
+    resolved = {Path(path).resolve() for path in paths}
+    aliases = {annotator_name(path).casefold() for path in paths}
+    export_ids = [video.export_id for video in videos if video.export_id is not None]
+    if len(resolved) != len(paths) or len(aliases) != len(paths):
+        raise CvatFormatError("tệp hoặc bí danh annotator bị trùng. Chọn mỗi bản xuất độc lập đúng một lần.")
+    if len(set(export_ids)) != len(export_ids):
+        raise CvatFormatError("nhiều bản xuất có cùng ID task/job CVAT. Dùng task riêng cho từng annotator và team-gold.")
+
+
+def require_same_clip(paths: list[str], videos: list[Video]) -> None:
+    """Kiểm danh tính clip và kích thước trước khi so nhãn theo tọa độ."""
+    stems = [Path(p).stem.casefold() for p in paths]
+    # N03_clip_07_an.xml: mã nhóm đứng đầu, mã annotator đứng cuối.
+    clip_ids = [stem.split("_", 1)[1].rsplit("_", 1)[0] if stem.count("_") >= 2 else ""
+                for stem in stems]
+    task_names = [v.name.strip().casefold() for v in videos]
+
+    named_clips = {clip for clip in clip_ids if clip}
+    if len(named_clips) > 1:
+        raise CvatFormatError("các file có mã clip khác nhau. Chọn các export của cùng một clip.")
+    if named_clips:
+        file_clip, = named_clips
+        parts = file_clip.split("_")
+        # Nếu mã nhóm có dấu gạch dưới, tên task giúp xác định điểm bắt đầu của mã clip.
+        possible = {"_".join(parts[i:]) for i in range(len(parts))}
+        for stem, task, file_has_clip, video in zip(stems, task_names, clip_ids, videos):
+            prefix, _, annotator = stem.rpartition("_")
+            names = {task, re.sub(r"-\d+$", "", task)}
+            if video.source_clip:
+                possible.intersection_update({video.source_clip.casefold()})
+                continue
+            if file_has_clip and names.intersection((stem, prefix)):
+                continue
+            possible = {clip for clip in possible if clip in names or (file_has_clip and f"{clip}_{annotator}" in names)}
+        if not possible:
+            raise CvatFormatError(f"tên nguồn video hoặc tên task lệch mã clip '{file_clip}' trong tên file. Kiểm trước khi đo.")
+    elif len({v.source_clip.casefold() or task for v, task in zip(videos, task_names)}) != 1:
+        raise CvatFormatError("tên nguồn video hoặc tên task khác nhau. Dùng tên file team_clip_annotator.xml cho cùng một clip.")
+
+    for label, values in (
+        ("chiều rộng", {v.width for v in videos if v.width}),
+        ("chiều cao", {v.height for v in videos if v.height}),
+        ("số frame", {v.n_frames for v in videos if v.n_frames}),
+    ):
+        if len(values) > 1:
+            raise CvatFormatError(f"các export lệch {label}. Kiểm clip và phạm vi frame trước khi đo.")
 
 
 def _fmt(v: float) -> str:
@@ -222,3 +292,64 @@ def _shape_el(parent: ET.Element, s: Shape, frame: int, outside: bool) -> None:
 
 def write(video: Video, path: str | Path) -> None:
     Path(path).write_text(to_xml(video), encoding="utf-8")
+
+
+def input_fingerprints(paths: Iterable[Path]) -> str:
+    """Giữ mã băm nhất quán khi Git đổi LF và CRLF giữa các hệ điều hành."""
+    fingerprints = sorted({
+        (path.name, hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()) for path in paths
+    })
+    return "".join(f"- `{name}` · `{digest}`\n" for name, digest in fingerprints)
+
+
+def private_metadata(root: ET.Element) -> Iterator[tuple[ET.Element, ET.Element]]:
+    sources = ("meta/task", "meta/job", "meta/project", "meta/project/tasks/task")
+    for source in (node for query in sources for node in root.findall(query)):
+        for field_name in ("owner", "assignee", "bugtracker"):
+            for field in source.findall(field_name):
+                yield source, field
+        for segment in source.findall("segments/segment"):
+            for url in segment.findall("url"):
+                yield segment, url
+
+
+def scrub_export(path: Path) -> bool:
+    """Bỏ thông tin tài khoản và liên kết nội bộ khỏi bản XML để nộp."""
+    try:
+        tree = ET.parse(path)
+    except ET.ParseError as exc:
+        raise CvatFormatError(f"{path.name}: XML không đọc được ({exc})") from exc
+    if tree.getroot().tag != "annotations":
+        raise CvatFormatError(f"{path.name}: cần XML có thẻ gốc annotations")
+    fields = list(private_metadata(tree.getroot()))
+    if not fields:
+        return False
+    for parent, field in fields:
+        parent.remove(field)
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        clean = Path(directory) / path.name
+        tree.write(clean, encoding="utf-8", xml_declaration=True)
+        clean.replace(path)
+    return True
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Làm sạch metadata trong bản sao XML chuẩn bị nộp.")
+    parser.add_argument("command", choices=["scrub"])
+    parser.add_argument("path", type=Path, help="file XML hoặc thư mục chứa bản sao nộp")
+    args = parser.parse_args(argv)
+    files = (sorted(p for p in args.path.rglob("*") if p.is_file() and p.suffix.casefold() == ".xml")
+             if args.path.is_dir() else [args.path])
+    if not files or any(p.suffix.lower() != ".xml" for p in files):
+        parser.error("cần file XML đã giải nén hoặc thư mục chứa file XML")
+    try:
+        changed = sum(scrub_export(path) for path in files)
+    except (CvatFormatError, OSError) as exc:
+        print(f"[LỖI] {exc}", file=sys.stderr)
+        return 2
+    print(f"Đã kiểm {len(files)} XML, làm sạch metadata trong {changed} file.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

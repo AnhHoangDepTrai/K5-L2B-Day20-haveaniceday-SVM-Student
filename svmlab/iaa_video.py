@@ -15,13 +15,17 @@ import argparse
 import csv
 import json
 import sys
+import tempfile
 from itertools import combinations
 from pathlib import Path
 
 from . import agreement, taxonomy
-from .cvat_video import CvatFormatError, Video, load
+from .cvat_video import (CvatFormatError, Video, annotator_name, input_fingerprints, load,
+                         require_independent_exports, require_same_clip)
 from .matching import (IOU_THRESHOLD, POLYLINE_GOOD_PX, POLYLINE_MATCH_PX, Match, compare, id_switches,
                        track_flicker)
+
+ANALYSIS_SECTION = "\n## Phân tích bất đồng\n"
 
 
 def sample_frames(n_frames: int, n: int | None) -> list[int] | None:
@@ -30,12 +34,6 @@ def sample_frames(n_frames: int, n: int | None) -> list[int] | None:
         return None
     step = n_frames / n
     return sorted({int(i * step + step / 2) for i in range(n)})
-
-
-def _annotator_name(path: str) -> str:
-    """Lấy tên annotator từ tên file team_clip_annotator.xml (phần sau dấu _ cuối)."""
-    stem = Path(path).stem
-    return stem.rsplit("_", 1)[-1] if "_" in stem else stem
 
 
 class _UnionFind:
@@ -87,7 +85,9 @@ def analyse(paths: list[str], sample: int | None = None, iou_thr: float = IOU_TH
             poly_px: float = POLYLINE_MATCH_PX, min_run: int = 3, real_changes: dict | None = None) -> dict:
     """Tính toàn bộ chỉ số, trả về dict (dùng cho báo cáo Markdown và JSON)."""
     videos = [load(p) for p in paths]
-    names = [_annotator_name(p) for p in paths]
+    require_independent_exports(paths, videos)
+    require_same_clip(paths, videos)
+    names = [annotator_name(p) for p in paths]
     n_frames = max(v.n_frames for v in videos)
     frames = sample_frames(n_frames, sample)
     labels = [l for l in taxonomy.LABELS]
@@ -130,7 +130,7 @@ def analyse(paths: list[str], sample: int | None = None, iou_thr: float = IOU_TH
         out["pairs"].append({
             "a": names[i], "b": names[j],
             "per_class": per_class,
-            "micro_f1": agreement.f1_from_counts(*tot)[2],
+            "micro_f1": agreement.f1_from_counts(*tot)[2] if sum(tot) else None,
             "kappa": kappas,
             "id_switches": sw,
             "matched_track_frames": len(res.matches),
@@ -188,7 +188,8 @@ def to_markdown(r: dict) -> str:
             lines.append(f"| {label} | {c['kind']} | {c['tp']} | {c['fp']} | {c['fn']} | {_f(c['precision'])} | "
                          f"{_f(c['recall'])} | {_f(c['f1'])} | {_f(c.get('mean_deviation_px'), 1)} | "
                          f"{_f(c.get('share_within_5px'))} |")
-        lines += ["", f"F1 gộp (micro): **{_f(p['micro_f1'])}**", "", "| Thuộc tính | Số cặp | Kappa | Đọc |", "|---|---|---|---|"]
+        micro = _f(p["micro_f1"]) if p["micro_f1"] is not None else "không đủ dữ liệu (cả hai bản rỗng)"
+        lines += ["", f"F1 gộp (micro): **{micro}**", "", "| Thuộc tính | Số cặp | Kappa | Đọc |", "|---|---|---|---|"]
         for attr, k in p["kappa"].items():
             lines.append(f"| {attr} | {k['n']} | {_f(k['kappa'])} | {k['reading']} |")
         lines += ["", f"ID switch: **{p['id_switches']}** trên {p['matched_track_frames']} track-frame đã khớp "
@@ -197,9 +198,13 @@ def to_markdown(r: dict) -> str:
               "| Thuộc tính | Số đơn vị | Số annotator | % thô | α | CI 95% (bootstrap, seed 20) | Đọc |", "|---|---|---|---|---|---|---|"]
     for a in r["alpha"]:
         ci = f"[{_f(a['ci95'][0], 3)}; {_f(a['ci95'][1], 3)}]" if a["ci95"] else "—"
-        lines.append(f"| {a['attribute']} | {a['n_units']} | {a['n_annotators']} | {_f(a['raw_agreement'])} | "
+        raw = a["raw_agreement"]
+        percent = "—" if raw is None else f"{_f(100 * raw, 1)}%"
+        lines.append(f"| {a['attribute']} | {a['n_units']} | {a['n_annotators']} | {percent} | "
                      f"{_f(a['alpha'], 3)} | {ci} | {a['reading']} |")
-    lines += ["", "α có thể thấp dù % thô cao khi một giá trị áp đảo (vd. phần lớn đèn đỏ).", "",
+    lines += ["", "α có thể thấp dù % thô cao khi một giá trị áp đảo (vd. phần lớn đèn đỏ).",
+              "CI bootstrap lấy mẫu lại theo track-frame trong clip này. Các frame liền nhau có thể phụ thuộc nhau.",
+              "",
               "## Flicker (thuộc tính đổi giữa frame liền kề mà không phải đổi thật)", "",
               "| Annotator | Flicker | Track-frame | Track có flicker |", "|---|---|---|---|"]
     for fl in r["flicker"]:
@@ -207,6 +212,47 @@ def to_markdown(r: dict) -> str:
         lines.append(f"| {fl['annotator']} | {fl['flicker']} | {fl['track_frames']} | {detail} |")
     lines += ["", "Đổi thật được ước lượng bằng cách bỏ đoạn ngắn hơn `--min-run` frame; nếu có file `--real-changes`, dùng file đó.", ""]
     return "\n".join(lines)
+
+
+def build_submission_report(rounds: dict[str, list[str]]) -> tuple[str, dict]:
+    """Tính lại hai vòng với cùng danh sách annotator và toàn bộ frame."""
+    if any(not 2 <= len(rounds[version]) <= 3 for version in ("v0", "v1")):
+        raise CvatFormatError("báo cáo nộp cần 2–3 XML độc lập cho mỗi vòng")
+    if {Path(p).stem.casefold() for p in rounds["v0"]} != {Path(p).stem.casefold() for p in rounds["v1"]}:
+        raise CvatFormatError("dùng cùng mã nhóm, mã clip và bí danh annotator ở v0 và v1")
+    sections = ["# Báo cáo đồng thuận (IAA) · v0 và v1\n"]
+    results = {}
+    for version in ("v0", "v1"):
+        paths = sorted(rounds[version], key=lambda path: Path(path).name.casefold())
+        try:
+            data = analyse(paths)
+        except CvatFormatError as exc:
+            raise CvatFormatError(f"{version}: {exc}") from exc
+        results[version] = data
+        body = to_markdown(data).splitlines()[2:]
+        content = "\n".join(f"#{line}" if line.startswith("## ") else line for line in body).rstrip()
+        hashes = input_fingerprints(map(Path, paths))
+        sections.append(f"## IAA {version}\n\n{content}\n\n### Tệp đầu vào (SHA-256)\n\n{hashes}")
+    return "\n".join(sections) + ANALYSIS_SECTION + "\n", results
+
+
+def report_parts(markdown: str) -> tuple[str, str | None]:
+    metrics, heading, notes = markdown.partition(ANALYSIS_SECTION)
+    return metrics.rstrip(), notes if heading else None
+
+
+def write_submission_report(path: Path, markdown: str) -> None:
+    if path.is_file():
+        previous = path.read_text(encoding="utf-8-sig")
+        if previous.strip():
+            _, notes = report_parts(previous)
+            if notes is None:
+                raise ValueError(f"{path.name}: đổi tên tệp cũ trước khi tạo lại để giữ phần phân tích")
+            markdown = markdown.rstrip() + "\n\n" + notes.lstrip("\n")
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        staged = Path(directory) / path.name
+        staged.write_text(markdown, encoding="utf-8")
+        staged.replace(path)
 
 
 def read_real_changes(path: str | None) -> dict | None:
@@ -224,6 +270,7 @@ def read_real_changes(path: str | None) -> dict | None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Đo đồng thuận giữa các file CVAT for video 1.1 của cùng một clip.")
     ap.add_argument("files", nargs="+", help="≥ 2 file XML (tên dạng team_clip_annotator.xml)")
+    ap.add_argument("--v1", nargs="+", help="XML vòng v1 để tạo báo cáo nộp hai vòng; truyền XML v0 trước tùy chọn này")
     ap.add_argument("--sample", type=int, default=None, help="chỉ dùng N frame cách đều (vd. 10); mặc định mọi frame")
     ap.add_argument("--iou", type=float, default=IOU_THRESHOLD)
     ap.add_argument("--polyline-px", type=float, default=POLYLINE_MATCH_PX)
@@ -236,19 +283,28 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("cần ít nhất 2 file")
     if args.sample is not None and args.sample <= 0:
         ap.error("--sample phải là số nguyên dương")
+    settings = (args.sample, args.iou, args.polyline_px, args.min_run, args.real_changes)
+    if args.v1 and settings != (None, IOU_THRESHOLD, POLYLINE_MATCH_PX, 3, None):
+        ap.error("báo cáo nộp hai vòng dùng mọi frame và thông số mặc định")
     try:
-        r = analyse(args.files, args.sample, args.iou, args.polyline_px, args.min_run, read_real_changes(args.real_changes))
-    except CvatFormatError as exc:
+        if args.v1:
+            md, r = build_submission_report({"v0": args.files, "v1": args.v1})
+        else:
+            r = analyse(args.files, args.sample, args.iou, args.polyline_px, args.min_run, read_real_changes(args.real_changes))
+            md = to_markdown(r)
+        if args.out:
+            if args.v1:
+                write_submission_report(Path(args.out), md)
+            else:
+                Path(args.out).write_text(md, encoding="utf-8")
+            print(f"Đã ghi {args.out}")
+        else:
+            print(md)
+        if args.json:
+            Path(args.json).write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
+    except (ValueError, OSError) as exc:
         print(f"[LỖI] {exc}", file=sys.stderr)
         return 2
-    md = to_markdown(r)
-    if args.out:
-        Path(args.out).write_text(md, encoding="utf-8")
-        print(f"Đã ghi {args.out}")
-    else:
-        print(md)
-    if args.json:
-        Path(args.json).write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0
 
 

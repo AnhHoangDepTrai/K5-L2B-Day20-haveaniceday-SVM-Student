@@ -98,7 +98,8 @@ def synthetic_clip(tmp: Path) -> None:
 
     rows = gold_compare.compare_to_gold(str(p["gold"]), [str(p["an"]), str(p["binh"])])
     kiem("So team-gold: an F1 1,00 → 15 điểm", rows[0]["micro_f1"] == 1.0 and rows[0]["f1_points"] == 15)
-    qc = gold_compare.read_qc(str(p["qc"]))
+    refs = gold_compare.qc_reference_exports(p["qc"].parent, "demo")
+    qc = gold_compare.read_qc(str(p["qc"]), refs)
     d = gold_compare.decide(qc.n_checked, qc.severe, qc.major, qc.ambiguous_pending)
     kiem("qc2_sheet.csv tổng hợp: 62 nhãn, 4 chính → Rework", (qc.n_checked, qc.major, d.verdict) == (62, 4, "Rework"))
 
@@ -111,7 +112,8 @@ def synthetic_clip(tmp: Path) -> None:
         check_tracks.main([str(p["binh"]), "--out", str(out / "check.md")]),
         prelabel_acceptance.main(["--prelabel", str(p["model"]), "--corrected", str(p["gold"]),
                                   "--model", "demo", "--out", str(out / "prelabel_report.md")]),
-        gold_compare.main([str(p["an"]), "--gold", str(p["gold"]), "--qc", str(p["qc"]), "--out", str(out / "gold.md")]),
+        gold_compare.main([str(p["an"]), "--gold", str(p["gold"]), "--qc", str(p["qc"]),
+                           "--qc-exports", str(p["qc"].parent), "--team", "demo", "--demo", "--out", str(out / "gold.md")]),
         make_clips.main(["cut", "blurred.mp4", "--starts", "80,135", "--out-dir", str(out / "clips"), "--dry-run"]),
     ]
     kiem("5 CLI thoát mã 0", rc == [0] * 5, str(rc))

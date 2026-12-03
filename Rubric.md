@@ -2,20 +2,16 @@
 
 | # | Tiêu chí | Cách đo | Điểm |
 |---|---|---|---|
-| 1 | Guideline v0 → v1 | v0 một trang, có lý do chọn lớp; v1 có changelog, mỗi dòng trỏ form ID | 12 |
-| 2 | Đo đồng thuận | Đủ chỉ số (F1, kappa, ID switch, flicker), số liệu đúng, đọc được ý nghĩa; có cả v0 và v1 | 13 |
-| 3 | Edge case và form | ≥ 5 ca có bằng chứng; ≥ 3 form đúng khuôn, trong đó ≥ 1 được duyệt | 15 |
-| 4 | QA và quyết định | Mẫu ≥ 60 nhãn, mã lỗi đúng, quyết định khớp quy tắc và số liệu, memo đủ | 15 |
-| 5 | Kết quả nhãn | So với team-gold trên overlap clip (F1, kappa) và tỉ lệ lỗi QA mẫu: F1 0,50 → 0, 0,85 → 15 (tuyến tính); lỗi chính ≤ 5% (10) | 25 |
-| 6 | Slide present nộp | Đủ 5 slide, số liệu cụ thể | 10 |
-| 7 | Exit ticket + retro | 3 câu tự chấm (7) + 3 câu retro (3); exit câu 4 và retro câu 4 không tính điểm | 10 |
-| | **Tổng** (chưa kể điểm cộng) | | **100** |
+| 1 | Guideline v0 → v1 | v0 tối đa một trang, giải thích vì sao chọn 4–5 lớp dùng ở cả hai vòng. Mỗi thay đổi trong changelog v1 có mã CR. | 12 |
+| 2 | Đo đồng thuận | Có F1, độ lệch polyline, kappa, α (CI 95%), ID switch và flicker trên cùng overlap clip ở v0 và v1. Giải thích ý nghĩa hoặc ghi lý do nếu một chỉ số chưa đo được. | 13 |
+| 3 | Ca khó và đề xuất (CR) | Ít nhất 5 ca có bằng chứng và 3 CR đúng mẫu, trong đó ít nhất 1 CR được duyệt. [Cách nộp khi CR còn chờ duyệt](SUBMISSION.md#khi-cr-còn-chờ-duyệt). | 15 |
+| 4 | QA và quyết định | Mẫu ≥ 60 nhãn khớp XML v1, có mẫu ở mỗi clip bắt buộc có nhãn. Dòng lỗi có mã, mức và Rule ID. Quyết định khớp số liệu và memo đầy đủ. | 15 |
+| 5 | Kết quả nhãn | So với team-gold trên overlap clip (F1, kappa). Điểm F1 tăng tuyến tính từ 0 điểm ở F1 0,50 đến 15 điểm ở F1 0,85. Tỷ lệ lỗi chính ≤ 5% được 10 điểm. | 25 |
+| 6 | Slide trình bày | `submission/present.pdf` có đủ 5 slide và số liệu cụ thể. | 10 |
+| 7 | Exit ticket + retro | 3 câu tự chấm (7) + 3 câu retro (3). Câu 4 nếu có trong form không tính điểm. Xem [mẫu và cách thu](templates/exit_ticket_retro.md). | 10 |
+| | **Tổng** | | **100** |
 
-## Điểm cộng present (tối đa +10)
-
-- Nhóm xung phong +4 (nhóm bốc thăm +1).
-- Rubric trình bày +4: số liệu cụ thể, quy trình rõ, bài học đáng nhớ, phân vai.
-- Câu hỏi hay hoặc trả lời hay cho nhóm khác +2.
+Xem [hồ sơ cần nộp](SUBMISSION.md#2-gói-nộp-thư-mục-submission) và [cách nộp link fork public](SUBMISSION.md#nộp-link-trên-lms).
 
 ## Trừ điểm
 
@@ -24,4 +20,4 @@
 
 Điểm kết quả nhãn tính theo nhóm; điểm quy trình có thể cộng/trừ cá nhân nếu coach quan sát một người không tham gia (có ghi lý do).
 
-`python3 -m svmlab.gold_compare` in sẵn "Điểm F1 /15" theo đường tuyến tính ở tiêu chí 5 để nhóm tự kiểm; điểm chính thức do coach chấm.
+**Cách tính tiêu chí 5.** Nhóm nộp `submission/gold_report.md` gồm F1, kappa và điểm F1 /15 của từng bản độc lập v1 so với `team-gold` trên overlap clip. Lấy trung bình cột **Điểm F1 /15** để chấm phần F1. Nếu có kết quả “—”, Coach kiểm lại bản xuất và dữ liệu trước khi chấm. Coach dùng tỷ lệ lỗi chính từ Phiếu QC 2 hợp lệ để chấm 10 điểm còn lại. Quyết định Release, Hold hay Rework được đối chiếu ở tiêu chí 4.

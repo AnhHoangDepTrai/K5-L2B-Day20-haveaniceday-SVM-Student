@@ -23,6 +23,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 CLIP_SECONDS = 10
@@ -90,6 +91,32 @@ def _run(cmd: list[str], dry: bool) -> int:
     return subprocess.run(cmd, check=False).returncode
 
 
+def cut_clip(src: str, start: float, destination: Path, dry: bool) -> int:
+    if dry:
+        return _run(cut_cmd(src, start, str(destination)), True)
+    count_cmd = ["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+                 "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0"]
+    if shutil.which("ffprobe") is None:
+        return _run(count_cmd + [str(destination)], False)
+    expected = CLIP_SECONDS * FPS
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
+        staged = Path(temp) / destination.name
+        rc = _run(cut_cmd(src, start, str(staged)), False)
+        if rc:
+            return rc
+        probe = subprocess.run(count_cmd + [str(staged)], capture_output=True, text=True, check=False)
+        if probe.returncode:
+            print(probe.stderr, file=sys.stderr)
+            return probe.returncode
+        frames = probe.stdout.strip()
+        if frames != str(expected):
+            print(f"[LỖI] {destination}: có {frames or '0'}/{expected} frame. Chọn đoạn bắt đầu sớm hơn.",
+                  file=sys.stderr)
+            return 2
+        staged.replace(destination)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Probe, contact sheet và cắt clip 10 s ở 5 fps (coach).")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -141,11 +168,16 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as exc:
         print(f"[LỖI] {exc}", file=sys.stderr)
         return 2
-    for start, out in jobs:
-        rc = _run(cut_cmd(args.src, start, out), args.dry_run)
-        if rc:
-            return rc
-    print(f"Xong {len(jobs)} clip. Xem lại đủ {CLIP_SECONDS * FPS} frame mỗi clip, ghi số frame còn sót vào thẻ metadata.")
+    try:
+        for start, out in jobs:
+            rc = cut_clip(args.src, start, Path(out), args.dry_run)
+            if rc:
+                return rc
+    except OSError as exc:
+        print(f"[LỖI] {exc}", file=sys.stderr)
+        return 2
+    print(f"Dự kiến cắt {len(jobs)} clip." if args.dry_run else
+          f"Xong {len(jobs)} clip, mỗi clip đủ {CLIP_SECONDS * FPS} frame. Kiểm lại việc làm mờ trước khi phát.")
     return 0
 
 
