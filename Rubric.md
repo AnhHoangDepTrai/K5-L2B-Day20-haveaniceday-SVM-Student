@@ -18,6 +18,8 @@ Xem [hồ sơ cần nộp](SUBMISSION.md#2-gói-nộp-thư-mục-submission) và
 - −5 cho mỗi kết luận không có số liệu đi kèm (tối đa −10).
 - −5 nếu nhóm thay đổi quy tắc mà không qua form.
 
+**Làm cá nhân.** Cùng 7 tiêu chí và thang 100. Điều chỉnh: tiêu chí 3 cần ít nhất 3 ca khó và 2 CR (≥ 1 CR được duyệt). Tiêu chí 4 kiểm overlap và 3 clip riêng bắt buộc. Tiêu chí 2 và 5 tính trên overlap clip với các bạn trong nhóm đối chiếu; mỗi người nộp `gold_report.md` của mình, điểm F1 lấy theo dòng của chính người nộp.
+
 Điểm kết quả nhãn tính theo nhóm; điểm quy trình có thể cộng/trừ cá nhân nếu coach quan sát một người không tham gia (có ghi lý do).
 
 **Cách tính tiêu chí 5.** Nhóm nộp `submission/gold_report.md` gồm F1, kappa và điểm F1 /15 của từng bản độc lập v1 so với `team-gold` trên overlap clip. Lấy trung bình cột **Điểm F1 /15** để chấm phần F1. Nếu có kết quả “—”, Coach kiểm lại bản xuất và dữ liệu trước khi chấm. Coach dùng tỷ lệ lỗi chính từ Phiếu QC 2 hợp lệ để chấm 10 điểm còn lại. Quyết định Release, Hold hay Rework được đối chiếu ở tiêu chí 4.

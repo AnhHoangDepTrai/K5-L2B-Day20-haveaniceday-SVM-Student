@@ -2,6 +2,7 @@
 
 Coach tải trước cả **pool** clip (nhiều hơn số clip mỗi nhóm cần). Đầu buổi coach đọc session code;
 mỗi nhóm chạy lệnh assign với mã nhóm + session code để biết overlap clip, 6 clip riêng và 2 clip stretch.
+Làm cá nhân thêm --solo: chỉ overlap + 3 clip riêng đầu là bắt buộc.
 Không có session code thì không biết clip nào sẽ được chấm, nên gán trước ở nhà không dùng được.
 
 Học viên dùng lệnh assign với `--pool data/pool.txt --clips-dir data/clips` để kiểm bản tải.
@@ -34,6 +35,7 @@ from .cvat_video import CvatFormatError, _read_bytes, annotator_name, parse_byte
 
 SEED_SALT = "day20-svm-road:"
 N_PRIVATE = 6
+N_PRIVATE_SOLO = 3  # làm cá nhân: chỉ bắt buộc 3 clip riêng đầu, 3 clip còn lại tùy chọn
 N_STRETCH = 2
 VIDEO_EXT = {".mp4", ".mov", ".avi", ".mkv"}
 ICT = timezone(timedelta(hours=7))
@@ -108,7 +110,7 @@ def validate_download(manifest: str, directory: str, pool: list[str]) -> None:
         raise ValueError(f"thư mục clip lệch danh sách chuẩn: {'. '.join(details)}")
 
 
-def assign(team: str, code: str, pool: list[str]) -> dict:
+def assign(team: str, code: str, pool: list[str], solo: bool = False) -> dict:
     pool = sorted(set(pool))
     overlap = random.Random(session_seed(code)).choice(pool)
     rest = [c for c in pool if c != overlap]
@@ -116,15 +118,24 @@ def assign(team: str, code: str, pool: list[str]) -> dict:
     return {"team": _norm(team, "mã nhóm"), "session_tag": session_tag(code), "seed": team_seed(team, code),
             "pool_sha256": hashlib.sha256("\n".join(pool).encode("utf-8")).hexdigest(),
             "pool_size": len(pool), "overlap": overlap, "private": sorted(picked[:N_PRIVATE]),
-            "stretch": sorted(picked[N_PRIVATE:])}
+            "stretch": sorted(picked[N_PRIVATE:]), "solo": solo,
+            "required_private": N_PRIVATE_SOLO if solo else N_PRIVATE}
+
+
+def required_clips(a: dict) -> list[str]:
+    """Overlap + các clip riêng bắt buộc (cá nhân: 3 clip đầu, nhóm: cả 6)."""
+    return [a["overlap"], *a["private"][:a.get("required_private", N_PRIVATE)]]
 
 
 def assignment_markdown(a: dict) -> str:
     lines = ["# Phân clip theo session code", "",
-             f"- Nhóm: {a['team']}", f"- Phiên: {a['session_tag']} (seed {a['seed']}, pool {a['pool_size']} clip)",
+             f"- {'Cá nhân' if a.get('solo') else 'Nhóm'}: {a['team']}",
+             f"- Hình thức: {'cá nhân' if a.get('solo') else 'nhóm'}", f"- Phiên: {a['session_tag']} (seed {a['seed']}, pool {a['pool_size']} clip)",
              f"- SHA-256 danh sách clip: `{a['pool_sha256']}`", "",
              "| Vai trò | Clip |", "|---|---|", f"| Overlap (mọi annotator gán độc lập) | {a['overlap']} |"]
-    lines += [f"| Riêng {k} | {c} |" for k, c in enumerate(a["private"], 1)]
+    need = a.get("required_private", N_PRIVATE)
+    lines += [f"| Riêng {k}{'' if k <= need else ' (tùy chọn khi làm cá nhân)'} | {c} |"
+              for k, c in enumerate(a["private"], 1)]
     lines += [f"| Stretch {k} (tùy chọn, không tính điểm) | {c} |" for k, c in enumerate(a["stretch"], 1)]
     lines += ["", "Chỉ clip trong bảng này được chấm. Export từ clip khác không tính."]
     return "\n".join(lines) + "\n"
@@ -210,7 +221,7 @@ def verify(a: dict, files: list[str], after: datetime | None = None, pool: list[
 def missing_clips(a: dict, rows: list[dict]) -> list[str]:
     """Clip bắt buộc (overlap + riêng) chưa có export nào."""
     used = {r["clip"] for r in rows if r["clip"]}
-    return [c for c in [a["overlap"], *a["private"]] if c not in used]
+    return [c for c in required_clips(a) if c not in used]
 
 
 def verify_markdown(a: dict, rows: list[dict]) -> str:
@@ -378,6 +389,7 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("--code", required=True, help="session code coach công bố đầu buổi")
         s.add_argument("--pool", required=True, help="thư mục clip, file danh sách, hoặc số clip N")
         s.add_argument("--clips-dir", help="đối chiếu clip đã tải với file danh sách truyền ở --pool")
+        s.add_argument("--solo", action="store_true", help="làm cá nhân: bắt buộc overlap + 3 clip riêng")
         s.add_argument("--out")
     checker = sub.choices["verify"]
     checker.add_argument("--after", help="giờ bắt đầu buổi, vd. '2026-12-05 14:00' (mặc định giờ VN)")
@@ -389,7 +401,7 @@ def main(argv: list[str] | None = None) -> int:
         pool = load_pool(args.pool)
         if args.clips_dir is not None:
             validate_download(args.pool, args.clips_dir, pool)
-        a = assign(args.team, args.code, pool)
+        a = assign(args.team, args.code, pool, solo=args.solo)
         if args.cmd == "assign":
             md = assignment_markdown(a)
             bad = 0
@@ -404,7 +416,8 @@ def main(argv: list[str] | None = None) -> int:
                 md = verify_markdown(a, rows)
                 bad = sum(bool(r["problems"]) for r in rows) + len(missing_clips(a, rows))
         recommended = 3 * (1 + N_PRIVATE + N_STRETCH)
-        if a["pool_size"] < recommended:
+        # Pool riêng đúng 9 clip do Coach phát cho từng nhóm/cá nhân thì không cần cảnh báo.
+        if 1 + N_PRIVATE + N_STRETCH < a["pool_size"] < recommended:
             print(f"[CẢNH BÁO] pool có {a['pool_size']} clip, khuyến nghị ít nhất {recommended} clip.",
                   file=sys.stderr)
         if args.out:

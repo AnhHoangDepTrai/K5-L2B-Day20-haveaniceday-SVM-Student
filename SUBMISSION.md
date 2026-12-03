@@ -2,13 +2,15 @@
 
 Nộp trước **23:59 giờ Việt Nam (ICT) cùng ngày lab**, trừ khi Coach thông báo khác.
 
-## 1. Fork repo nhóm
+## 1. Fork repo nhóm hoặc cá nhân
 
 Mỗi nhóm nộp **một fork Public** của repo đề, tên theo mẫu `K5-<Level>-DAY20-TenNhom-SVM`. Nhóm trưởng tạo fork theo [Bước 0 trong README](README.md#bước-0-fork-và-chạy-setup) và cấp quyền ghi cho thành viên cần push.
 
+Làm cá nhân thì nộp fork của riêng bạn, tên `K5-<Level>-DAY20-<MaCaNhan>-SVM`, và thêm `--solo` vào các lệnh `svmlab.session` ở mục 3. Xem [hình thức làm cá nhân](README.md#làm-nhóm-hay-cá-nhân).
+
 ## 2. Gói nộp: thư mục `submission/`
 
-Điền [TEAM.md](TEAM.md) ở thư mục gốc bằng tên tài khoản GitHub và phần việc của từng thành viên. Nếu lớp yêu cầu MSSV, gửi qua kênh riêng của lớp. Đặt các tệp bên dưới trong `submission/`.
+Điền [TEAM.md](TEAM.md) ở thư mục gốc bằng tên tài khoản GitHub và phần việc của từng thành viên. Làm cá nhân thì ghi tên bạn và các bạn trong nhóm đối chiếu. Nếu lớp yêu cầu MSSV, gửi qua kênh riêng của lớp. Đặt các tệp bên dưới trong `submission/`.
 
 | Tệp | Cần có |
 |---|---|
@@ -19,7 +21,7 @@ Mỗi nhóm nộp **một fork Public** của repo đề, tên theo mẫu `K5-<L
 | `cvat_export/v1/` | Một XML cuối cho mỗi clip riêng, từng bản độc lập trên overlap clip và bản `team-gold` đã phân xử. Xuất đủ 50 frame trên mỗi clip. Clip stretch được phân là tùy chọn. |
 | `iaa_report.md` | Báo cáo hai vòng tạo bằng lệnh `iaa_video … --v1 …` bên dưới. Ghi tối đa ba bất đồng kèm clip/frame vào mục **Phân tích bất đồng**. Nếu thấy ít hơn ba ca, ghi số ca thực tế. |
 | `prelabel_report.md`, `prelabel/` | Ghi nguồn pre-label, ID track đã review, tỷ lệ accept/edit/delete và số track missed. Chọn tối đa 3 ví dụ missed để giải thích. Lưu XML gốc và XML đã sửa trong `prelabel/`. |
-| `edge_cases.csv` | Ít nhất 5 ca có clip, frame và Rule ID. Dùng [mẫu edge case](templates/edge_cases.csv). |
+| `edge_cases.csv` | Ít nhất 5 ca (làm cá nhân: 3 ca) có clip, frame và Rule ID. Dùng [mẫu edge case](templates/edge_cases.csv). |
 | `cr_ids.txt` hoặc `cr_form.csv` | Ít nhất 3 đề xuất (CR), có trạng thái và bằng chứng phản hồi nếu có. Với tệp TXT, ghi một đề xuất mỗi dòng theo mẫu `CR ID - trạng thái - người duyệt hoặc nơi xem phản hồi`. Nếu Coach thu qua CSV, dùng [mẫu CR](templates/cr_form.csv). Xem [cách duyệt đề xuất](lab/AGENTS.md#task-5--gửi-và-duyệt-đề-xuất). |
 | `qc2_sheet.csv` | Ít nhất 60 nhãn hợp lệ trên 7 clip bắt buộc. Mỗi clip có nhãn cần có mẫu. Dòng lỗi phải có mã, mức độ và Rule ID. Dùng [Phiếu QC 2](templates/qc2_sheet.csv). |
 | `decision.md` | [Memo 5 dòng](templates/decision.md). Dòng `Quyết định:` ghi đúng một kết luận Release, Hold hoặc Rework khớp báo cáo Gold. Ghi thêm lý do và số liệu QC. |
@@ -32,7 +34,7 @@ Mỗi nhóm nộp **một fork Public** của repo đề, tên theo mẫu `K5-<L
 
 **Điền Phiếu QC 2.** Với mỗi clip, lấy bản cuối làm nguồn kiểm. Trên overlap clip, dùng bản `team-gold`. Mỗi nhãn được xác định bằng bộ `clip,frame,track_id`. Nếu một nhãn có nhiều lỗi, dùng cùng `label_id` và bộ giá trị đó trên từng dòng lỗi. Nhãn đạt để trống cả `qc_code` lẫn `severity`. Khi có lỗi, điền cả hai cột và Rule ID liên quan. Ở cột `ambiguous_pending`, ghi `yes` cho nhãn đang kiểm nếu còn bất đồng vì quy tắc chờ duyệt. Các nhãn khác ghi `no` hoặc để trống.
 
-Chỉ lấy mẫu từ overlap clip và 6 clip riêng trong `session.md`. Mỗi clip có nhãn trong XML v1 cần ít nhất một nhãn được kiểm. Có thể chọn 8 nhãn mỗi clip ở các đoạn đầu, giữa và cuối, rồi thêm 4 nhãn để đủ 60. Nếu clip có ít nhãn, lấy mẫu trên số hiện có và bù từ clip bắt buộc khác. Khi báo cáo ghi 0 nhãn đã kiểm và 0 nhãn trong XML, Reviewer mở lại clip trong CVAT để xác nhận thật sự không có nhãn. Clip stretch có thể nộp để luyện thêm và nằm ngoài mẫu chấm.
+Chỉ lấy mẫu từ overlap clip và các clip riêng bắt buộc trong `session.md` (nhóm: 6, cá nhân: 3). Mỗi clip có nhãn trong XML v1 cần ít nhất một nhãn được kiểm. Có thể chọn 8 nhãn mỗi clip ở các đoạn đầu, giữa và cuối, rồi thêm 4 nhãn để đủ 60. Nếu clip có ít nhãn, lấy mẫu trên số hiện có và bù từ clip bắt buộc khác. Khi báo cáo ghi 0 nhãn đã kiểm và 0 nhãn trong XML, Reviewer mở lại clip trong CVAT để xác nhận thật sự không có nhãn. Clip stretch có thể nộp để luyện thêm và nằm ngoài mẫu chấm.
 
 Mã `QCV-21`, `QCV-22`, `QCV-24` có mức `chính`. Mã `QCV-23` có mức `nhẹ`. Nếu dùng `QC1-01`–`QC1-12` hoặc `QC2-13`–`QC2-20`, tra mức theo quy ước Day 11 do Coach cung cấp.
 

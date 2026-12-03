@@ -113,8 +113,9 @@ def decide(n_checked: int, severe: int, major: int, ambiguous_pending: int, inva
 
 
 def qc_clips_from_session(report: str) -> list[str]:
-    """Đọc 1 overlap và 6 clip riêng từ bảng do session assign tạo."""
-    roles = ["Overlap (mọi annotator gán độc lập)", *(f"Riêng {i}" for i in range(1, 7))]
+    """Đọc overlap và các clip riêng bắt buộc từ bảng do session assign tạo (nhóm: 6, cá nhân: 3)."""
+    solo = any(line.strip() == "- Hình thức: cá nhân" for line in report.splitlines())
+    roles = ["Overlap (mọi annotator gán độc lập)", *(f"Riêng {i}" for i in range(1, 4 if solo else 7))]
     clips = {}
     for line in report.splitlines():
         if not line.startswith("|"):
@@ -126,7 +127,8 @@ def qc_clips_from_session(report: str) -> list[str]:
                 raise ValueError("session.md có dòng phân clip không hợp lệ. Chạy lại session assign.")
             clips[role] = clip.casefold()
     if len(clips) != len(roles) or len(set(clips.values())) != len(roles):
-        raise ValueError("session.md cần đúng một overlap clip và sáu clip riêng khác nhau. Chạy lại session assign.")
+        raise ValueError(f"session.md cần đúng một overlap clip và {len(roles) - 1} clip riêng khác nhau. "
+                         "Chạy lại session assign.")
     return [clips[role] for role in roles]
 
 
@@ -350,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--qc-exports", type=Path, help="thư mục XML v1 để đối chiếu từng dòng QC")
     ap.add_argument("--team", help="mã nhóm trong tên XML v1, ví dụ N03")
     scope = ap.add_mutually_exclusive_group()
-    scope.add_argument("--session-report", type=Path, help="session.md do session assign tạo, dùng để chọn 7 clip QC")
+    scope.add_argument("--session-report", type=Path, help="session.md do session assign tạo, dùng để chọn các clip QC bắt buộc")
     scope.add_argument("--demo", action="store_true", help="chỉ dùng cho bộ dữ liệu tổng hợp một clip")
     ap.add_argument("--json")
     args = ap.parse_args(argv)

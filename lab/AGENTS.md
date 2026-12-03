@@ -1,6 +1,6 @@
 # Lab Day 20 — tóm tắt nhiệm vụ (bản cho học viên)
 
-Buổi 240′, 14:00–18:00. Nhóm 4–5 người. Mỗi nhóm: 1 overlap clip + 6 clip riêng (10 s, 5 fps, gán mọi frame).
+Buổi 240′, 14:00–18:00. Nhóm 4–5 người, hoặc cá nhân (`--solo`: 1 overlap + 3 clip riêng, ghép nhóm đối chiếu 2–3 người để đo IAA/gold). Mỗi nhóm: 1 overlap clip + 6 clip riêng (10 s, 5 fps, gán mọi frame).
 Tải pool và danh sách `pool.txt` trước buổi. Đầu buổi Coach đọc mã phiên, nhóm làm theo [hướng dẫn phân clip](../README.md#đầu-buổi-phân-clip-theo-session-code) để tạo `submission/session.md`.
 Lab không dạy lại taxonomy hay QCVN 41; trọng tâm là quy trình nhóm: thống nhất quy tắc, đo đồng thuận,
 đổi quy tắc có kiểm soát, bàn giao bằng số liệu.
