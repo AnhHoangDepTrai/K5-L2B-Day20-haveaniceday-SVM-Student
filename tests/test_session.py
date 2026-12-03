@@ -134,3 +134,33 @@ class TestVerify(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSolo(unittest.TestCase):
+    def test_solo_requires_overlap_and_first_three_private(self):
+        group = session.assign("C017", "ABC123", POOL)
+        solo = session.assign("C017", "ABC123", POOL, solo=True)
+        self.assertEqual({k: group[k] for k in ("overlap", "private", "stretch")},
+                         {k: solo[k] for k in ("overlap", "private", "stretch")})
+        self.assertEqual(session.required_clips(solo), [solo["overlap"], *solo["private"][:3]])
+        self.assertEqual(len(session.required_clips(group)), 7)
+        rows = [{"clip": c} for c in session.required_clips(solo)]
+        self.assertEqual(session.missing_clips(solo, rows), [])
+        self.assertEqual(session.missing_clips(group, rows), group["private"][3:])
+
+    def test_solo_markdown_feeds_gold_qc_scope(self):
+        from svmlab import gold_compare
+        solo = session.assign("C017", "ABC123", POOL, solo=True)
+        md = session.assignment_markdown(solo)
+        self.assertIn("- Hình thức: cá nhân", md)
+        self.assertIn("(tùy chọn khi làm cá nhân)", md)
+        self.assertEqual(gold_compare.qc_clips_from_session(md), [c.casefold() for c in session.required_clips(solo)])
+        group_md = session.assignment_markdown(session.assign("N03", "ABC123", POOL))
+        self.assertEqual(len(gold_compare.qc_clips_from_session(group_md)), 7)
+
+    def test_cli_solo_flag(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "session.md"
+            self.assertEqual(session.main(["assign", "--team", "C017", "--code", "ABC123", "--pool", "20",
+                                           "--solo", "--out", str(out)]), 0)
+            self.assertIn("Cá nhân: C017", out.read_text(encoding="utf-8"))

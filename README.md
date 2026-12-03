@@ -1,11 +1,25 @@
 # Day 20 · Xưởng nhãn video Road/SVM
 
-> AI20K K5 · L2–L3 · Buổi thực hành 14:00–18:00 · nhóm 4–5 người
+> AI20K K5 · L2–L3 · Buổi thực hành 14:00–18:00 · làm nhóm 4–5 người hoặc cá nhân
 
 Dựng một quy trình gán nhãn hoàn chỉnh trên video lái xe: **pre-label → gán độc lập → đo đồng thuận → xử lý ca khó → cập nhật guideline có kiểm duyệt → QA → quyết định ✓ Release / ⏸ Hold / ↻ Rework**.
 Road v2.0 có 9 lớp phần tử đường. Ở Task 1, nhóm chọn 4–5 lớp có trong clip và ghi rõ trong guideline. Dùng cùng các lớp đã chọn cho cả hai vòng trên những clip phải nộp. Bỏ qua các lớp ngoài phạm vi nhóm đã chọn, xe và người.
 
 Repo cung cấp script đo bằng thư viện chuẩn Python, mẫu nộp bài và nhãn CVAT. Coach cấp pool clip, danh sách `pool.txt` và nguồn pre-label cho buổi học. Session code công bố đầu buổi xác định clip của từng nhóm. Xem [cách chuẩn bị dữ liệu](data/README.md).
+
+## Làm nhóm hay cá nhân
+
+Chọn một hình thức trước buổi và báo Coach để nhận mã. Cả hai dùng chung rubric 100 điểm và chung bộ script.
+
+| | Làm nhóm (mặc định) | Làm cá nhân |
+|---|---|---|
+| Mã Coach cấp | Mã nhóm, ví dụ `N03` | Mã cá nhân, ví dụ `C017` |
+| Clip bắt buộc | Overlap + 6 clip riêng | Overlap + 3 clip riêng đầu. Clip riêng 4–6 và stretch tùy chọn |
+| Gán độc lập, IAA, team-gold | 2–3 annotator trong nhóm trên overlap clip | Ghép **nhóm đối chiếu** 2–3 bạn cùng làm cá nhân. Cả lớp chung overlap clip nên mỗi bạn gán bản của mình, trao đổi XML để đo IAA rồi cùng phân xử gold |
+| Vai Guideline, QA | Chia cho thành viên | Tự đảm nhận, đổi vai kiểm chéo với bạn trong nhóm đối chiếu |
+| Fork nộp bài | Một fork của nhóm | Một fork của riêng bạn |
+
+Người làm cá nhân thêm `--solo` vào mọi lệnh `svmlab.session` (`assign` và `verify`). Đặt tên XML theo mã của **người gán**, ví dụ `C017_clip_000_an.xml` và `C022_clip_000_binh.xml`. Chép XML của bạn đối chiếu vào `cvat_export/` trong fork của mình và ghi tên họ trong [TEAM.md](TEAM.md). Guideline, ca khó, CR, QA và memo là bài riêng của từng người.
 
 ## Chuẩn bị trước buổi
 
@@ -44,7 +58,7 @@ Trong thư mục vừa clone, chép pool vào `data/clips/` và đặt danh sác
 
 ## Đầu buổi: phân clip theo session code
 
-Chờ Coach đọc mã phiên đầu buổi. Thay `N03` bằng mã nhóm của bạn rồi chạy lệnh theo hệ điều hành.
+Chờ Coach đọc mã phiên đầu buổi. Thay `N03` bằng mã nhóm hoặc mã cá nhân của bạn rồi chạy lệnh theo hệ điều hành. Làm cá nhân thì thêm `--solo` vào cuối lệnh.
 
 ```bash
 printf 'Mã phiên: '
@@ -57,7 +71,7 @@ $sessionCode = Read-Host 'Mã phiên'
 py -m svmlab.session assign --team N03 --code $sessionCode --pool data/pool.txt --clips-dir data/clips --out submission/session.md
 ```
 
-`submission/session.md` ghi mã băm của phiên, mã băm danh sách clip và các clip nhóm phải gán. Nếu lệnh báo thiếu hoặc thừa clip, đối chiếu với `pool.txt` của Coach rồi chạy lại.
+`submission/session.md` ghi mã băm của phiên, mã băm danh sách clip, hình thức làm bài và các clip phải gán. Nếu lệnh báo thiếu hoặc thừa clip, đối chiếu với `pool.txt` của Coach rồi chạy lại.
 
 ## Luồng buổi lab
 
@@ -84,7 +98,7 @@ Tạo dữ liệu thử có đáp án biết trước bằng `python3 -m svmlab.
 
 | Task | Lệnh | Ra |
 |---|---|---|
-| 0 Phân clip | Làm theo mục **Đầu buổi: phân clip theo session code** ở trên. | Overlap clip + 6 clip riêng + 2 stretch của nhóm |
+| 0 Phân clip | Làm theo mục **Đầu buổi: phân clip theo session code** ở trên. | Overlap clip + 6 clip riêng + 2 stretch (cá nhân: 3 clip riêng bắt buộc) |
 | 2 Pre-label | `python3 -m svmlab.prelabel_acceptance --prelabel data/synthetic/demo_clip01_model.xml --corrected data/synthetic/demo_clip01_team-gold.xml --model "tên model" --out prelabel_report.md` | accept / edit / delete / missed theo track |
 | 3 Kiểm track | `python3 -m svmlab.check_tracks data/synthetic/demo_clip01_binh.xml` | ứng viên QCV-21…24 (reviewer xác nhận trong CVAT) |
 | 4 IAA | `python3 -m svmlab.iaa_video data/synthetic/demo_clip01_an.xml data/synthetic/demo_clip01_binh.xml data/synthetic/demo_clip01_chi.xml --out iaa_v0.md` | F1, độ lệch polyline, kappa, α (CI 95%), ID switch, flicker |
