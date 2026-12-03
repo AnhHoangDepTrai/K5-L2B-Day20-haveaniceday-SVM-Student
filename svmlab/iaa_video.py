@@ -220,6 +220,8 @@ def build_submission_report(rounds: dict[str, list[str]]) -> tuple[str, dict]:
         raise CvatFormatError("báo cáo nộp cần 2–3 XML độc lập cho mỗi vòng")
     if {Path(p).stem.casefold() for p in rounds["v0"]} != {Path(p).stem.casefold() for p in rounds["v1"]}:
         raise CvatFormatError("dùng cùng mã nhóm, mã clip và bí danh annotator ở v0 và v1")
+    all_paths = [*rounds["v0"], *rounds["v1"]]
+    require_same_clip(all_paths, [load(path) for path in all_paths])
     sections = ["# Báo cáo đồng thuận (IAA) · v0 và v1\n"]
     results = {}
     for version in ("v0", "v1"):

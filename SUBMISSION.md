@@ -44,7 +44,7 @@ Nộp đúng hạn và ghi trạng thái thực tế, ví dụ `CR-03 - chờ du
 
 Thay `N03`, `clip_07` và các bí danh trong ví dụ bằng tên thật trên overlap clip. Nếu có ba annotator, thêm XML độc lập thứ ba cho từng vòng trong lệnh IAA và cho vòng v1 trong lệnh `gold_compare`. Chạy `check_tracks` cho từng bản v1 và mở CVAT kiểm các ứng viên trước khi ghi lỗi vào phiếu.
 
-Chạy `scrub` trên bản sao XML nộp bài để bỏ thông tin chủ task, người được giao và link công việc. Lệnh giữ tên task, ID, thời gian tạo và nội dung nhãn. Nếu thẻ `<source>` chứa đường dẫn nội bộ, chỉ giữ tên video như `clip_07.mp4`. Giữ bản xuất gốc ở máy.
+Chạy `scrub` trên bản sao XML nộp bài. Lệnh bỏ thông tin chủ task, người được giao và link công việc, đồng thời chỉ giữ tên tệp video trong thẻ `<source>`. Giữ bản xuất gốc ở máy.
 
 ### Tạo báo cáo từ XML và Phiếu QC 2
 

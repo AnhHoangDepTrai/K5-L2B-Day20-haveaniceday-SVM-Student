@@ -41,7 +41,7 @@ Khuôn 5 slide: (1) clip và pre-label, tỉ lệ accept/edit/delete; (2) quy tr
 
 ### Task 2 · Review pre-label trong CVAT
 
-1. Chọn một clip riêng đã được phân và có nguồn pre-label. Nhận XML từ Coach, hoặc chạy model Coach chỉ định nếu instance CVAT của lớp có model đã ánh xạ sang Road v2.0. XML cần chỉ đúng clip trong tên video nguồn, ví dụ `clip_07.mp4`. Nếu XML không có tên video nguồn, script dùng tên task để đối chiếu. Nếu chưa có nguồn phù hợp, báo Coach trước khi review.
+1. Chọn một clip riêng đã được phân và có nguồn pre-label. Nhận XML từ Coach, hoặc chạy model Coach chỉ định nếu instance CVAT của lớp có model đã ánh xạ sang Road v2.0. XML cần có mã clip trong tên task hoặc tên video nguồn. Khi tải video lên để review, giữ cùng tên tệp video với bản pre-label. Nếu chưa có nguồn phù hợp, báo Coach trước khi review.
 2. Giữ bản XML gốc. Nạp nhãn vào task của clip, mở danh sách track và review tối đa 10 track đầu theo thứ tự ID. Đối với mỗi track, giữ nguyên (accept), sửa (edit) hoặc xóa (delete). Nếu thấy đối tượng bị bỏ sót ở phần đã xem, thêm track đó (missed). Giữ nguyên các track chưa review. Script ghép track cùng lớp trước. Track đổi lớp được tính là edit khi vị trí và các frame khớp rõ giữa hai bản. Nếu đổi cả lớp lẫn hình học nhiều, xem lại dòng delete và missed trước khi giải thích.
 3. Xuất XML đã sửa. Lấy ID đã review từ **XML gốc** rồi chạy script theo ví dụ dưới. Sửa tên file, nguồn model và dãy ID theo bài nhóm. Nếu đã review toàn bộ track, bỏ tùy chọn `--reviewed-ids`.
 

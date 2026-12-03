@@ -19,12 +19,14 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
 
 Point = tuple[float, float]
 
 SHAPE_TAGS = {"box": "rectangle", "polyline": "polyline", "polygon": "polygon", "points": "points"}
 TAG_OF_KIND = {v: k for k, v in SHAPE_TAGS.items()}
+_METADATA_PATHS = ("meta/task", "meta/job", "meta/project", "meta/project/tasks/task")
 
 
 class CvatFormatError(ValueError):
@@ -65,7 +67,11 @@ class Video:
     n_frames: int
     tracks: list[Track] = field(default_factory=list)
     export_id: tuple[str, str] | None = None
-    source_clip: str = ""
+    source_name: str = ""
+
+    @property
+    def source_clip(self) -> str:
+        return PurePosixPath(self.source_name).stem
 
     def track(self, track_id: int) -> Track:
         for t in self.tracks:
@@ -87,7 +93,7 @@ class Video:
 
     def copy(self) -> "Video":
         return Video(self.name, self.width, self.height, self.n_frames, [t.copy() for t in self.tracks],
-                     self.export_id, self.source_clip)
+                     self.export_id, self.source_name)
 
 
 def _parse_points(text: str) -> list[Point]:
@@ -101,6 +107,16 @@ def _parse_points(text: str) -> list[Point]:
 
 def _truthy(value: str | None) -> bool:
     return (value or "0").strip().lower() in {"1", "true"}
+
+
+def _source_filename(value: str) -> str:
+    path = value.strip().replace("\\", "/")
+    if "://" in path:
+        try:
+            path = urlsplit(path).path
+        except ValueError:
+            return ""
+    return PurePosixPath(path).name
 
 
 def _read_bytes(path: Path) -> bytes:
@@ -136,14 +152,13 @@ def parse_bytes(data: bytes, source: str = "<bytes>") -> Video:
     width = height = n_frames = 0
     name = Path(source).stem
     export_id = None
-    source_clip = ""
+    source_name = ""
     if task is not None:
         name = (task.findtext("name") or name).strip() or name
         identifier = (task.findtext("id") or "").strip()
         if identifier:
             export_id = (task.tag, identifier)
-        filename = (task.findtext("source") or "").strip().replace("\\", "/")
-        source_clip = Path(filename).stem if filename else ""
+        source_name = _source_filename(task.findtext("source") or "")
         n_frames = _int(task.find("size"))
         width = _int(task.find("original_size/width"))
         height = _int(task.find("original_size/height"))
@@ -178,7 +193,7 @@ def parse_bytes(data: bytes, source: str = "<bytes>") -> Video:
         tracks.append(track)
     if n_frames <= 0:
         n_frames = max_frame + 1
-    return Video(name, width, height, n_frames, tracks, export_id, source_clip)
+    return Video(name, width, height, n_frames, tracks, export_id, source_name)
 
 
 def load(path: str | Path) -> Video:
@@ -214,6 +229,9 @@ def require_same_clip(paths: list[str], videos: list[Video]) -> None:
     named_clips = {clip for clip in clip_ids if clip}
     if len(named_clips) > 1:
         raise CvatFormatError("các file có mã clip khác nhau. Chọn các export của cùng một clip.")
+    source_names = {v.source_name.casefold() for v in videos if v.source_name}
+    if len(source_names) > 1:
+        raise CvatFormatError("các XML có tên video nguồn khác nhau. Dùng bản xuất của cùng một video.")
     if named_clips:
         file_clip, = named_clips
         parts = file_clip.split("_")
@@ -222,12 +240,11 @@ def require_same_clip(paths: list[str], videos: list[Video]) -> None:
         for stem, task, file_has_clip, video in zip(stems, task_names, clip_ids, videos):
             prefix, _, annotator = stem.rpartition("_")
             names = {task, re.sub(r"-\d+$", "", task)}
-            if video.source_clip:
-                possible.intersection_update({video.source_clip.casefold()})
-                continue
             if file_has_clip and names.intersection((stem, prefix)):
                 continue
-            possible = {clip for clip in possible if clip in names or (file_has_clip and f"{clip}_{annotator}" in names)}
+            source_clip = video.source_clip.casefold()
+            possible = {clip for clip in possible
+                        if clip == source_clip or clip in names or (file_has_clip and f"{clip}_{annotator}" in names)}
         if not possible:
             raise CvatFormatError(f"tên nguồn video hoặc tên task lệch mã clip '{file_clip}' trong tên file. Kiểm trước khi đo.")
     elif len({v.source_clip.casefold() or task for v, task in zip(videos, task_names)}) != 1:
@@ -303,8 +320,7 @@ def input_fingerprints(paths: Iterable[Path]) -> str:
 
 
 def private_metadata(root: ET.Element) -> Iterator[tuple[ET.Element, ET.Element]]:
-    sources = ("meta/task", "meta/job", "meta/project", "meta/project/tasks/task")
-    for source in (node for query in sources for node in root.findall(query)):
+    for source in (node for query in _METADATA_PATHS for node in root.findall(query)):
         for field_name in ("owner", "assignee", "bugtracker"):
             for field in source.findall(field_name):
                 yield source, field
@@ -313,19 +329,33 @@ def private_metadata(root: ET.Element) -> Iterator[tuple[ET.Element, ET.Element]
                 yield segment, url
 
 
+def source_path_fields(root: ET.Element) -> Iterator[tuple[ET.Element, str]]:
+    """Các thẻ source cần rút gọn về tên tệp video."""
+    for location in _METADATA_PATHS:
+        for field in root.findall(f"{location}/source"):
+            value = (field.text or "").strip()
+            filename = _source_filename(value)
+            if filename != value:
+                yield field, filename
+
+
 def scrub_export(path: Path) -> bool:
-    """Bỏ thông tin tài khoản và liên kết nội bộ khỏi bản XML để nộp."""
+    """Bỏ thông tin tài khoản, link nội bộ và đường dẫn nguồn khỏi bản XML để nộp."""
     try:
         tree = ET.parse(path)
     except ET.ParseError as exc:
         raise CvatFormatError(f"{path.name}: XML không đọc được ({exc})") from exc
-    if tree.getroot().tag != "annotations":
+    root = tree.getroot()
+    if root.tag != "annotations":
         raise CvatFormatError(f"{path.name}: cần XML có thẻ gốc annotations")
-    fields = list(private_metadata(tree.getroot()))
-    if not fields:
+    fields = list(private_metadata(root))
+    sources = list(source_path_fields(root))
+    if not fields and not sources:
         return False
     for parent, field in fields:
         parent.remove(field)
+    for field, filename in sources:
+        field.text = filename
     with tempfile.TemporaryDirectory(dir=path.parent) as directory:
         clean = Path(directory) / path.name
         tree.write(clean, encoding="utf-8", xml_declaration=True)

@@ -30,7 +30,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from . import gold_compare, iaa_video
-from .cvat_video import CvatFormatError, _read_bytes, annotator_name, parse_bytes, private_metadata
+from .cvat_video import CvatFormatError, _read_bytes, annotator_name, parse_bytes, private_metadata, source_path_fields
 
 SEED_SALT = "day20-svm-road:"
 N_PRIVATE = 6
@@ -181,7 +181,7 @@ def verify(a: dict, files: list[str], after: datetime | None = None, pool: list[
             continue
         if expected_frames is not None and video.n_frames != expected_frames:
             row["problems"].append(f"XML có {video.n_frames}/{expected_frames} frame. Xuất lại toàn bộ clip.")
-        task_clip = clip_of(video.source_clip or video.name, names)
+        task_clip = clip_of(video.source_clip, names) or clip_of(video.name, names)
         file_clip = clip_of(Path(f).stem, names)
         if task_clip and file_clip and task_clip != file_clip:
             row["problems"].append(f"task '{video.name}' thuộc {task_clip}, còn tên file thuộc {file_clip}")
@@ -361,8 +361,8 @@ def verify_submission(a: dict, root: Path, after: datetime | None, pool: list[st
                 continue
             if xml.tag != "annotations":
                 issues.append(f"{path.relative_to(root)}: cần XML CVAT có thẻ gốc annotations")
-            if any(private_metadata(xml)):
-                issues.append(f"{path.relative_to(root)}: chạy lệnh scrub để bỏ metadata tài khoản và link nội bộ")
+            if any(private_metadata(xml)) or any(source_path_fields(xml)):
+                issues.append(f"{path.relative_to(root)}: chạy lệnh scrub để bỏ metadata tài khoản, link nội bộ và đường dẫn nguồn")
 
     md = verify_markdown(a, rows) + "\n## Hồ sơ nộp bài\n\n"
     md += "\n".join(f"- {issue}" for issue in issues) if issues else "Đủ tệp và bản xuất theo cấu trúc yêu cầu."

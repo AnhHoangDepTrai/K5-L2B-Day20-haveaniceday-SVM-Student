@@ -26,6 +26,15 @@ class ReleaseRegressionTests(unittest.TestCase):
             write(video, path)
         return [str(p) for p in paths]
 
+    def set_export_source(self, path, name):
+        tree = ET.parse(path)
+        task = tree.find("meta/task")
+        source = task.find("source")
+        if source is None:
+            source = ET.SubElement(task, "source")
+        source.text = name
+        tree.write(path, encoding="utf-8")
+
     def qc(self, rows):
         path = self.root / "qc.csv"
         with path.open("w", encoding="utf-8-sig", newline="") as f:
@@ -77,6 +86,22 @@ class ReleaseRegressionTests(unittest.TestCase):
                     iaa_video.analyse(paths)
                 with self.assertRaises(CvatFormatError):
                     gold_compare.compare_to_gold(paths[0], [paths[1]])
+
+    def test_iaa_and_gold_accept_matching_tasks_with_a_shared_generic_video_name(self):
+        paths = self.exports("N03_clip_07_an.xml", "N03_clip_07_binh.xml", "clip_07", "clip_07")
+        for path in paths:
+            self.set_export_source(path, "blurred_part3.mp4")
+        self.assertEqual(iaa_video.analyse(paths)["pairs"][0]["micro_f1"], 1)
+        self.assertEqual(gold_compare.compare_to_gold(paths[0], paths[1:])[0]["micro_f1"], 1)
+
+    def test_same_clip_rejects_different_video_filenames_even_when_tasks_match(self):
+        paths = self.exports("N03_clip_07_an.xml", "N03_clip_07_binh.xml", "clip_07", "clip_07")
+        for path, extension in zip(paths, ("mp4", "mov")):
+            self.set_export_source(path, f"clip_07.{extension}")
+        with self.assertRaisesRegex(CvatFormatError, "tên video nguồn khác nhau"):
+            iaa_video.analyse(paths)
+        with self.assertRaisesRegex(CvatFormatError, "tên video nguồn khác nhau"):
+            gold_compare.compare_to_gold(paths[0], paths[1:])
 
     def test_same_clip_different_task_suffixes_is_valid(self):
         paths = self.exports("N03_clip_01_gold.xml", "N03_clip_01_an.xml", "clip_01-123", "N03_clip_01_an")
@@ -199,6 +224,30 @@ class ReleaseRegressionTests(unittest.TestCase):
         self.assertIsNone(row["clip"])
         self.assertIn(other, row["problems"][0])
 
+    def test_session_checks_task_when_source_does_not_name_a_pool_clip(self):
+        pool = session.load_pool("9")
+        a = session.assign("N03", "TEST", pool)
+        clip, other = a["overlap"], a["private"][0]
+        paths = self.exports(f"N03_{clip}_an.xml", f"N03_{clip}_binh.xml", clip, other)
+        for path in paths:
+            self.set_export_source(path, "blurred_part3.mp4")
+        valid, mismatch = session.verify(a, paths, pool=pool)
+        self.assertEqual(valid["clip"], clip)
+        self.assertEqual(valid["problems"], [])
+        self.assertIsNone(mismatch["clip"])
+        self.assertIn(other, mismatch["problems"][0])
+
+    def test_export_scrub_keeps_only_the_source_filename(self):
+        export = self.root / "N03_clip_07_an.xml"
+        write(Video("clip_07", 1280, 720, 50), export)
+        for source in (r"C:\fixture\blurred_part3.mp4", "/fixture/blurred_part3.mp4",
+                       "https://example.invalid/videos/blurred_part3.mp4?ref=fixture"):
+            with self.subTest(source=source):
+                self.set_export_source(export, source)
+                self.assertTrue(cvat_video.scrub_export(export))
+                self.assertEqual(ET.parse(export).findtext("meta/task/source"), "blurred_part3.mp4")
+                self.assertFalse(cvat_video.scrub_export(export))
+
     def test_export_scrub_preserves_identity_time_and_tracks(self):
         export = self.root / "N03_clip_01_an.xml"
         write(synthetic.gold(), export)
@@ -317,6 +366,14 @@ class ReleaseRegressionTests(unittest.TestCase):
         self.assertNotEqual(md, updated)
         second.write_bytes(Path(rounds["v0"][0]).read_bytes())
         with self.assertRaisesRegex(CvatFormatError, "v0"):
+            iaa_video.build_submission_report(rounds)
+
+    def test_iaa_submission_rejects_source_change_between_rounds(self):
+        rounds = self.iaa_rounds()
+        for version, extension in (("v0", "mp4"), ("v1", "mov")):
+            for path in rounds[version]:
+                self.set_export_source(path, f"clip_01.{extension}")
+        with self.assertRaisesRegex(CvatFormatError, "tên video nguồn khác nhau"):
             iaa_video.build_submission_report(rounds)
 
     def test_regenerating_iaa_preserves_written_analysis(self):

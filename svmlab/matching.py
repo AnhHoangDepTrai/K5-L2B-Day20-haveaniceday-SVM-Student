@@ -112,7 +112,10 @@ def runs(seq: Sequence) -> list[tuple[object, int]]:
 
 def flicker_indices(seq: Sequence, real_change_indices: Sequence[int] | None = None,
                     min_run: int = 3) -> list[int]:
-    """Vị trí đổi giá trị sau khi loại các lần đổi thật, theo chỉ số của chuỗi."""
+    """Vị trí đổi giá trị sau khi loại các lần đổi thật, theo chỉ số của chuỗi.
+
+    Với A A A B C C C và ngưỡng mặc định, lần đổi thật được gán ở B→C, còn A→B tính là flicker.
+    """
     transitions = {i for i in range(1, len(seq)) if seq[i - 1] != seq[i]}
     if real_change_indices is not None:
         return sorted(transitions.difference(real_change_indices))
