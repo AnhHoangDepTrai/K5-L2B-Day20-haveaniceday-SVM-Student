@@ -1,0 +1,73 @@
+label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
+QC-001,clip_086,5,1,lane,,,,,accept - polyline đúng trung tâm lane
+QC-002,clip_086,5,2,lane,,,,,accept - style=solid đúng
+QC-003,clip_086,5,3,traffic_light,,,,,accept - color=red đúng
+QC-004,clip_086,5,4,drivable,,,,,accept - polygon đúng vùng direct
+QC-005,clip_086,10,1,lane,,,,,accept - track ID nhất quán qua vật che
+QC-006,clip_086,10,5,traffic_sign,,,,,accept - group=prohibitory đúng
+QC-007,clip_086,10,6,crosswalk,,,,,accept - polygon đúng vạch sang đường
+QC-008,clip_086,15,2,lane,,,,,accept - polyline nhất quán
+QC-009,clip_086,15,3,traffic_light,QCV-22,chính,R-HAVE-03,no,"flicker: color đổi unknown→red→unknown trong 3 frame liền 13-15 không thật"
+QC-010,clip_086,20,1,lane,,,,,accept
+QC-011,clip_086,20,7,lane,,,,,accept - L2 side đúng
+QC-012,clip_086,25,4,drivable,,,,,accept
+QC-013,clip_086,25,8,traffic_light,,,,,accept - color=green đúng
+QC-014,clip_086,30,1,lane,,,,,accept - kết thúc đúng frame 29
+QC-015,clip_086,30,9,traffic_sign,,,,,accept
+QC-016,clip_086,35,10,lane,,,,,accept
+QC-017,clip_086,35,4,drivable,,,,,accept
+QC-018,clip_086,40,11,traffic_light,,,,,accept
+QC-019,clip_086,40,5,traffic_sign,,,,,accept
+QC-020,clip_086,45,2,lane,,,,,accept
+QC-021,clip_086,45,6,crosswalk,,,,,accept
+QC-022,clip_086,50,3,traffic_light,,,,,accept - color=red đúng frame cuối
+QC-023,clip_024,5,1,lane,,,,,accept
+QC-024,clip_024,5,2,lane,,,,,accept
+QC-025,clip_024,10,3,traffic_light,,,,,accept
+QC-026,clip_024,10,4,drivable,,,,,accept
+QC-027,clip_024,15,5,lane,,,,,accept
+QC-028,clip_024,15,6,traffic_sign,,,,,accept
+QC-029,clip_024,20,1,lane,,,,,accept
+QC-030,clip_024,20,7,traffic_light,QCV-21,chính,R-HAVE-02,no,"ID switch: track 7 bị split thành 2 track tại frame 20 khi đèn tạm khuất"
+QC-031,clip_024,25,4,drivable,,,,,accept
+QC-032,clip_024,30,5,lane,,,,,accept
+QC-033,clip_089,5,1,lane,,,,,accept
+QC-034,clip_089,5,2,drivable,,,,,accept
+QC-035,clip_089,10,3,crosswalk,,,,,accept
+QC-036,clip_089,10,4,lane,,,,,accept
+QC-037,clip_089,15,5,traffic_light,,,,,accept
+QC-038,clip_089,20,2,drivable,,,,,accept
+QC-039,clip_089,25,6,lane,,,,,accept
+QC-040,clip_089,30,7,traffic_sign,,,,,accept
+QC-041,clip_174,5,1,lane,,,,,accept
+QC-042,clip_174,5,2,traffic_sign,,,,,accept
+QC-043,clip_174,10,3,lane,,,,,accept
+QC-044,clip_174,15,4,drivable,,,,,accept
+QC-045,clip_174,20,5,traffic_sign,,,,,accept
+QC-046,clip_174,25,6,lane,,,,,accept
+QC-047,clip_174,30,7,traffic_light,,,,,accept
+QC-048,clip_174,35,8,traffic_sign,QCV-23,nhẹ,,no,"geometry jump: bounding box traffic_sign nhảy >10 px giữa frame 34-35 do cành cây che"
+QC-049,clip_198,5,1,lane,,,,,accept
+QC-050,clip_198,5,2,lane,,,,,accept - color=yellow đúng (mặc dù phai màu)
+QC-051,clip_198,10,3,traffic_sign,,,,,accept
+QC-052,clip_198,15,4,drivable,,,,,accept
+QC-053,clip_198,20,5,lane,,,,,accept
+QC-054,clip_198,25,6,traffic_sign,,,,,accept
+QC-055,clip_227,5,1,lane,,,,,accept - gán trong điều kiện đêm
+QC-056,clip_227,10,2,traffic_light,,,,,accept
+QC-057,clip_227,15,3,drivable,,,,,accept
+QC-058,clip_227,20,4,lane,,,,,accept
+QC-059,clip_227,25,5,traffic_light,,,,,accept
+QC-060,clip_227,30,6,lane,,,,,accept
+QC-061,clip_421,5,1,lane,,,,,accept
+QC-062,clip_421,5,2,traffic_light,,,,,accept
+QC-063,clip_421,10,3,traffic_sign,,,,,accept
+QC-064,clip_421,10,4,crosswalk,,,,,accept
+QC-065,clip_421,15,5,drivable,,,,,accept
+QC-066,clip_421,20,6,lane,,,,,accept
+QC-067,clip_421,25,7,traffic_light,,,,,accept
+QC-068,clip_421,30,8,traffic_sign,,,,,accept
+QC-069,clip_421,35,9,lane,,,,,accept
+QC-070,clip_421,40,10,traffic_light,,,,,accept
+QC-071,clip_421,45,11,crosswalk,,,,,accept
+QC-072,clip_421,50,12,drivable,,,,,accept

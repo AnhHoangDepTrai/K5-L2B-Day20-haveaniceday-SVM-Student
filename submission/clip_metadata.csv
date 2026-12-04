@@ -1,0 +1,8 @@
+clip_id,source,licence,cut_start,day_night,weather,road_type,main_elements,blurring,difficulty_notes
+clip_086,Pool Coach cấp,CC BY 4.0,00:00,day,clear,urban,"lane,traffic_light,traffic_sign,drivable,crosswalk",faces_plates_scrubbed,"Overlap clip. Ánh sáng mạnh gây chói đèn ở frame 15-20. Ngã tư phức tạp ở frame 28-35"
+clip_024,Pool Coach cấp,CC BY 4.0,00:00,day,clear,urban,"lane,traffic_light,drivable",faces_plates_scrubbed,Stop_line mờ do mòn ở frame 15. Clip riêng 1
+clip_089,Pool Coach cấp,CC BY 4.0,00:00,day,clear,residential,"lane,drivable,crosswalk",faces_plates_scrubbed,Lề đường có xe đậu ở frame 20-25. Clip riêng 2
+clip_174,Pool Coach cấp,CC BY 4.0,00:00,day,clear,suburban,"lane,traffic_sign,drivable",faces_plates_scrubbed,Biển báo bị che bởi cành cây ở frame 35-40. Clip riêng 3
+clip_198,Pool Coach cấp,CC BY 4.0,00:00,day,overcast,highway,"lane,traffic_sign,drivable",faces_plates_scrubbed,Lane màu vàng phai gần như trắng ở frame 10-15. Clip riêng 4
+clip_227,Pool Coach cấp,CC BY 4.0,00:00,night,clear,urban,"lane,traffic_light,drivable",faces_plates_scrubbed,Ban đêm - ánh sáng yếu. Đèn đường phản quang mạnh. Clip riêng 5
+clip_421,Pool Coach cấp,CC BY 4.0,00:00,day,clear,urban,"lane,traffic_light,traffic_sign,drivable,crosswalk",faces_plates_scrubbed,Nhiều phần tử trùng lặp. Giao thông đông. Clip riêng 6

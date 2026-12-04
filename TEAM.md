@@ -1,8 +1,8 @@
 # Nhóm Day 20
 
-- Level học: …
+- Level học: L2
 - Hình thức: nhóm
-- Mã nhóm hoặc mã cá nhân Coach cấp: …
+- Mã nhóm hoặc mã cá nhân Coach cấp: HAVEANICEDAY
 - Làm cá nhân: không áp dụng
 
 | Thành viên | Vai Vòng 1 (Task 1–5) | Vai Vòng 2 & QA (Task 6–7) | Phụ trách chính & Đầu ra |

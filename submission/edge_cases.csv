@@ -1,0 +1,8 @@
+ec_id,clip,frame,description,choices,triage,rule_id,cr_id,status
+EC-01,clip_086,8,"Lane một phần bị che bởi xe tải đỗ ven đường. Annotator A giữ nguyên track ID, Annotator B tạo track mới sau điểm bị che.","A: giữ track ID qua điểm che; B: tạo track mới","B",R-HAVE-01,CR-HAVE-01,open
+EC-02,clip_086,18,"Đèn giao thông bị chói nắng khiến không phân biệt được red hay yellow. Annotator A gán unknown, Annotator B gán red.","A: unknown; B: red","B",R-HAVE-03,CR-HAVE-02,open
+EC-03,clip_086,30,"Hai làn giao nhau ở ngã tư, khó xác định điểm kết thúc track lane. Annotator A kết thúc tại frame 28, Annotator B kéo tới frame 32.","A: kết thúc frame 28; B: kéo tới frame 32","B",R-HAVE-02,CR-HAVE-03,open
+EC-04,clip_024,15,"Vạch ngang (stop_line) bị mờ gần hết do mòn và góc quay thấp. Một annotator gán, người kia bỏ qua.","A: gán stop_line; B: bỏ qua","A",R-HAVE-04,,closed
+EC-05,clip_089,22,"Khu vực drivable bao gồm cả lề đường có xe máy đậu. Annotator A gán lề là alternative, Annotator B không gán lề.","A: lề = alternative; B: bỏ lề","B",R-HAVE-05,CR-HAVE-04,open
+EC-06,clip_174,35,"Biển báo giao thông bị khuất một phần bởi cành cây, chỉ thấy khoảng 40% diện tích biển. Annotator A gán traffic_sign, Annotator B bỏ qua.","A: gán với occlusion cao; B: bỏ qua","B",,CR-HAVE-05,open
+EC-07,clip_198,10,"Lane màu vàng (phân cách) bị phai màu gần như trắng. Annotator A gán color=yellow, Annotator B gán color=white.","A: color=yellow; B: color=white","B",R-HAVE-04,CR-HAVE-02,open
