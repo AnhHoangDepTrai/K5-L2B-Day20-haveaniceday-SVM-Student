@@ -6,7 +6,6 @@
 
 Dùng cùng bộ lớp cho round 1 và round 2 trên mọi clip bắt buộc. Nếu một lớp không xuất hiện trong một clip, không bắt buộc tạo nhãn rỗng.
 
-| Lớp | Kiểu | Thuộc tính bắt buộc | Vì sao chọn (theo clip của nhóm) |
 | Lớp | Kiểu CVAT | Thuộc tính bắt buộc | Lý do |
 |---|---|---|---|
 | lane | Polyline | `position`, `style`, `color`, `kind` | Là ranh giới luồng xe có thể quan sát ở nhiều frame; thuộc tính lane nằm trong thang đo IAA. |
