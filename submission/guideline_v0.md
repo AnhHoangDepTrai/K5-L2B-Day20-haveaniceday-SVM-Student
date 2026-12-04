@@ -1,42 +1,52 @@
-# Guideline v0 · Nhóm HAVEANICEDAY · Road v2.0 · Ngày 04/12/2024
+# Guideline v0 · Nhóm HAVEANICEDAY · Road v2.0 · Day 20
 
-> Tối đa một trang. Xuất PDF khi nộp (`guideline_v0.pdf`). Chỉ gán phần tử đường; không gán xe, người, người đi xe đạp hoặc lớp ngoài Road v2.0.
+> Tối đa một trang. Chỉ gán phần tử đường; không gán xe, người, xe đạp hoặc lớp ngoài Road v2.0.
 
-## 1. Bốn lớp cốt lõi
+## 1. Lý do chọn lớp
 
-Dùng cùng bộ lớp cho round 1 và round 2 trên mọi clip bắt buộc. Nếu một lớp không xuất hiện trong một clip, không bắt buộc tạo nhãn rỗng.
+Xem qua 9 clip (180 frame): 7/9 clip đô thị ban đêm hoặc chạng vạng → lane mờ, ánh đèn phản quang. Tất cả clip đều có **road_curb** rõ hơn lane. 5/9 clip có đèn tín hiệu. 4/9 clip có biển báo. Không clip nào có vạch dừng rõ, crosswalk chỉ xuất hiện mờ ở 1 clip.
 
-| Lớp | Kiểu CVAT | Thuộc tính bắt buộc | Lý do |
+## 2. Năm lớp cốt lõi
+
+Dùng cùng bộ lớp cho round 1 và round 2 trên mọi clip bắt buộc.
+
+| Lớp | Kiểu CVAT | Thuộc tính bắt buộc | Lý do chọn |
 |---|---|---|---|
-| lane | Polyline | `position`, `style`, `color`, `kind` | Là ranh giới luồng xe có thể quan sát ở nhiều frame; thuộc tính lane nằm trong thang đo IAA (kappa cho style và color). |
-| traffic_light | Rectangle | `color`, `type` | Đèn giao thông là lớp dễ đổi trạng thái theo frame; `color` là thuộc tính mutable bắt buộc và nằm trong thang đo kappa/α. |
-| traffic_sign | Rectangle | `group` | Biển báo xuất hiện nhiều trong clip thành phố; thuộc tính `group` nằm trong thang đo kappa/α để kiểm đồng thuận phân loại. |
-| drivable | Polygon | `area_type` | Phân vùng đường có thể đi để xác định phạm vi lái xe; thuộc tính `area_type` phân biệt khu vực chính (direct) và phụ (alternative). |
-| crosswalk | Polygon | Không có thuộc tính | Vạch sang đường là phần tử quan trọng để xác định vị trí người đi bộ; hình học polygon giúp đo IoU. |
+| `road_curb` | Polyline | _(không có)_ | Xuất hiện trong 9/9 clip; là ranh giới đường rõ nhất khi ban đêm hoặc thiếu sáng. |
+| `lane` | Polyline | `position`, `style`, `color`, `kind` | Xuất hiện khi có ánh sáng đủ; nằm trong thang đo IAA (kappa cho style/color). |
+| `traffic_light` | Rectangle | `color`, `type` | Có ở 5/9 clip; `color` là thuộc tính mutable đổi theo frame, bắt buộc đo flicker. |
+| `traffic_sign` | Rectangle | `group` | Có ở 4/9 clip; biển báo VN hay bị che cành cây → cần quy tắc xử lý che. |
+| `drivable` | Polygon | `area_type` | Phân vùng đường khi lane không rõ (đêm, hẻm); đo IoU giữa annotator. |
 
-## 2. Năm quy tắc video
+## 3. Năm quy tắc video
 
-Khuôn bắt buộc: `[R-<NHÓM>-<số>] Khi <kịch cảnh>, thì <lớp hoặc thuộc tính> phải <hành vi>, đạt <tiêu chí đo được>.`
+Khuôn: `[R-HAVE-NN] Khi <kịch bản>, thì <lớp/thuộc tính> phải <hành vi>, đạt <tiêu chí đo được>.`
 
-1. **[R-HAVE-01] ID lane qua che:** Khi cùng một lane còn nhìn thấy trước và sau vật che, thì giữ nguyên track ID, ghi phần nhìn thấy bằng polyline và tiếp tục đến cuối frame clip; tạo track mới chỉ khi lane xuất hiện rời rạc ở đoạn không liên tiếp. Độ lệch trung bình ≤ 20 px để ghép track, đạt ≤ 5 px là đồng nhất tốt.  
-   Ví dụ dương: `clip_086/frame 10-15`. Ví dụ âm: `clip_086/frame 20`. Nguồn: Road v2.0, `lane`.
+**[R-HAVE-01] Giữ ID track qua vật che:**
+Khi xe máy hoặc xe khác che một phần road_curb hay lane nhưng phần tử vẫn còn thấy trước và sau vật che liên tục, thì giữ nguyên track ID và chỉ vẽ polyline trên phần nhìn thấy; chỉ mở track mới khi không chắc là cùng phần tử (ghi vào edge-case log). Độ lệch polyline ≤ 20 px để ghép track, ≤ 5 px là đồng nhất tốt.
 
-2. **[R-HAVE-02] Kết thúc và bắt đầu track:** Khi phần tử mất khỏi khung hình hoặc không còn thấy hai frame liên tiếp trở lên, thì kết thúc track ở frame nhìn thấy cuối; chỉ bắt đầu track mới khi phần tử xuất hiện lại sau khi đi khỏi khung hoặc khi không thể ghép với track cũ. Track split là hai track và không dùng một track ở những đoạn gián đoạn giả.  
-   Ví dụ dương: `clip_086/frame 25`. Ví dụ âm: `clip_086/frame 30`. Nguồn: quy tắc video track.
+**[R-HAVE-02] Kết thúc và mở track:**
+Khi phần tử ra khỏi khung hình hoàn toàn hoặc không nhìn thấy ≥ 2 frame liên tiếp, thì kết thúc track ở frame nhìn thấy cuối; mở track mới chỉ khi phần tử vào lại khung hoặc khi không thể ghép với track cũ. Không dùng một track cho hai đoạn gián đoạn.
 
-3. **[R-HAVE-03] Đổi màu đèn đúng frame:** Khi đèn chuyển trạng thái thật, thì đổi thuộc tính `traffic_light.color` tại frame thay đổi đầu tiên nhìn thấy được và giữ đúng trạng thái trên các frame liên tiếp; chỉ dùng `yellow` hoặc `off` theo trạng thái quan sát, không dùng `unknown` nếu trạng thái vẫn đọc được. Không đổi màu khi chỉ do sáng, chói hoặc rung video. Flicker ≤ 2 lần đổi không thật trên mỗi track.  
-   Ví dụ dương: `clip_086/frame 8-12`. Ví dụ âm: `clip_086/frame 18`. Nguồn: Road v2.0, thuộc tính mutable `traffic_light.color`.
+**[R-HAVE-03] Đổi thuộc tính đèn đúng frame:**
+Khi đèn tín hiệu chuyển màu thật (không phải do chói, rung hoặc phản quang), thì đổi `traffic_light.color` đúng tại frame thay đổi đầu tiên nhìn thấy được; không để màu nhảy qua lại giữa hai frame liền nhau (flicker). Flicker ≤ 2 lần đổi không thật trên mỗi track.
 
-4. **[R-HAVE-04] Hình học lane:** Khi đường lane nằm trong khung, thì vẽ polyline chạy dọc trung tâm lane nhìn thấy; không theo bản thảm, bóng, mép lát hoặc xe. Không thêm node ở những điểm cong không thay đổi hướng; sai độ lệch trung bình trên phần nhìn thấy ≤ 5 px để xem là hình học tốt, và ≤ 20 px để ghép track giữa các annotator.  
-   Ví dụ dương: `clip_086/frame 5`. Ví dụ âm: `clip_086/frame 22`. Nguồn: quy tắc geometry của Road v2.0.
+**[R-HAVE-04] Hình học polyline road_curb và lane:**
+Khi vẽ road_curb hoặc lane, thì đặt polyline dọc tâm vạch hoặc mép đường nhìn thấy; không theo bóng, vết nước, mép lát gạch hoặc ánh đèn phản quang. Chỉ thêm điểm node khi hướng thực sự thay đổi. Độ lệch trung bình ≤ 5 px trên phần nhìn thấy.
 
-5. **[R-HAVE-05] Phân vùng drivable area:** Khi vẽ polygon `drivable`, thì bao phủ toàn bộ vùng đường xe có thể đi được nhìn thấy trong frame, đặt `area_type=direct` cho phần đường chính và `area_type=alternative` cho các nhánh rẽ, lề hoặc khu vực phụ. Polygon phải đóng kín, không chồng lấn không hợp lý và IoU ≥ 0.5 với annotator khác để ghép.  
-   Ví dụ dương: `clip_086/frame 7`. Ví dụ âm: `clip_086/frame 28`. Nguồn: Road v2.0, `drivable`.
+**[R-HAVE-05] Vẽ drivable khi lane không rõ:**
+Khi clip ban đêm hoặc hẻm không có vạch và lane không xác định được, thì vẽ polygon `drivable` bao toàn bộ vùng đường xe có thể đi; đặt `area_type=direct` cho đường chính, `area_type=alternative` cho nhánh rẽ hoặc lề. IoU ≥ 0,5 với annotator khác để ghép.
 
-## 3. Ca chưa rõ
+## 4. Vùng không gán
 
-Ghi ít nhất 5 ca vào `edge_cases.csv`, mỗi ca có clip, frame và Rule ID. Phạm vi triage:
+Bỏ qua hoàn toàn: chữ giờ/tốc độ/GPS in trên hình (HUD); nắp capo phía dưới; vết bẩn hoặc giọt nước trên kính; đèn chiếu sáng của chính xe quay; xe, người, xe đạp.
 
-- **A - một người sai:** mỗi annotator xét lại bản export và Rule ID áp dụng.
-- **B - quy tắc mơ hồ:** thêm một đề xuất CR; chỉ thay guideline v1 sau khi được duyệt.
-- **C - khung hình quá khó:** ghi rõ frame khó đọc và không đoán; đề xuất CR chỉ khi B hoặc C có thể làm rõ quy tắc.
+## 5. Ca chưa rõ (edge-case log ban đầu)
+
+| # | Clip/Frame | Mô tả | Loại | Rule liên quan |
+|---|---|---|---|---|
+| 1 | clip_086/f8-14 | Xe máy che gần hết road_curb bên phải — không chắc có phải cùng mép đường không | B | R-HAVE-01 |
+| 2 | clip_227/f1-20 | Đêm: ánh đèn xe làm road_curb trái trông như 2 đường — chỉ vẽ 1 hay 2 polyline? | B | R-HAVE-04 |
+| 3 | clip_198/f10-18 | Chạng vạng: đèn tín hiệu mờ, không phân biệt rõ màu đỏ hay vàng ở frame 12-14 | C | R-HAVE-03 |
+| 4 | clip_421/f5-10 | Lan can cầu có trông như road_curb không? Có nên gán không? | B | R-HAVE-04 |
+| 5 | clip_174/f10-14 | Biển báo bị cành cây che 60% — có đủ điều kiện gán không? | B | R-HAVE-02 |
