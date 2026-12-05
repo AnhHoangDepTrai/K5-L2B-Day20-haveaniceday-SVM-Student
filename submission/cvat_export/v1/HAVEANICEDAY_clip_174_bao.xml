@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <job>
+      <id>14</id>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-04 17:09:32.520227+00:00</created>
+      <updated>2026-12-05 02:26:13.499819+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>14</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>http://localhost:8080/api/jobs/14/dataset/export/api/jobs/14</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>baoasura294</username>
+        <email>baohoanggia9@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#ffd400</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>position</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>L1</default_value>
+              <values>L1
+R1
+L2
+R2
+other</values>
+            </attribute>
+            <attribute>
+              <name>style</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <values>white
+yellow
+other</values>
+            </attribute>
+            <attribute>
+              <name>kind</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>single</default_value>
+              <values>single
+double</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_curb</name>
+          <color>#ff7f0e</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>stop_line</name>
+          <color>#ffffff</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#e377c2</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <color>#2ca02c</color>
+          <type>polygon</type>
+          <attributes>
+            <attribute>
+              <name>area_type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>direct</default_value>
+              <values>direct
+alternative</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_arrow</name>
+          <color>#17becf</color>
+          <type>polygon</type>
+          <attributes>
+            <attribute>
+              <name>direction</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>straight</default_value>
+              <values>straight
+left
+right
+straight_left
+straight_right
+u_turn
+other</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_text</name>
+          <color>#bcbd22</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#d62728</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value>unknown</default_value>
+              <values>red
+yellow
+green
+off
+unknown</values>
+            </attribute>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>vehicle</default_value>
+              <values>vehicle
+pedestrian
+beacon</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#1f77b4</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>prohibitory</default_value>
+              <values>prohibitory
+mandatory
+warning
+information
+supplementary
+other</values>
+            </attribute>
+          </attributes>
+        </label>
+      </labels>
+    </job>
+    <dumped>2026-12-05 02:27:26.804251+00:00</dumped>
+    <original_size>
+      <width>1280</width>
+      <height>720</height>
+    </original_size>
+  </meta>
+  <image id="0" name="frame_000000" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="436.50,552.40;312.30,582.60;288.70,585.90" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="851.70,536.80;981.00,573.40;1078.70,599.20" z_order="0">
+    </polyline>
+  </image>
+  <image id="1" name="frame_000001" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="414.80,555.20;309.90,579.20;225.80,602.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="857.30,536.10;996.40,576.60;1162.80,619.50" z_order="0">
+    </polyline>
+  </image>
+  <image id="2" name="frame_000002" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="408.00,556.00;335.00,575.00;218.00,603.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="863.80,541.20;984.00,575.00;1071.00,603.00;1173.00,631.00;1261.20,653.70" z_order="0">
+    </polyline>
+  </image>
+  <image id="3" name="frame_000003" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="612.00,517.00;521.00,545.00;333.00,573.00;225.00,601.00;75.00,630.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="879.70,542.50;960.70,568.00;1057.50,593.50;1280.00,654.20" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="774.00,557.00;852.00,558.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="4" name="frame_000004" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="540.00,529.00;360.10,570.20;269.70,592.50;220.00,601.00;0.00,650.20" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="885.40,547.20;1001.00,573.00;1064.50,598.40;1280.00,653.20" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="780.00,557.00;859.00,561.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="5" name="frame_000005" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="613.00,516.00;498.00,544.00;324.00,572.00;222.00,601.00;91.00,629.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="889.50,550.70;1002.70,579.50;1075.00,601.00;1280.00,652.30" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="786.00,562.00;862.00,564.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="6" name="frame_000006" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="615.00,521.00;480.00,548.00;419.00,576.00;210.00,604.00;88.00,631.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="912.10,556.75;1009.95,579.75;1046.10,590.50;1280.00,653.75" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="792.00,567.00;880.00,570.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="7" name="frame_000007" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="619.00,520.00;462.00,547.00;409.00,575.00;220.00,603.00;89.00,631.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="934.70,562.80;1017.20,580.00;1280.00,655.20" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="889.00,607.00;968.00,607.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="8" name="frame_000008" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="618.00,519.00;446.00,547.00;429.00,575.00;332.00,603.00;84.00,631.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="958.40,561.20;1280.00,662.10" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="823.00,615.00;903.00,619.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="9" name="frame_000009" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="619.00,518.00;448.00,546.00;400.00,574.00;336.00,602.00;42.00,630.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="813.00,546.00;986.00,574.00;1253.00,602.00" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="783.00,576.00;937.00,598.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="10" name="frame_000010" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="443.00,545.00;357.00,573.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="1021.60,581.60;1114.00,604.80;1277.80,650.20" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="833.00,589.00;996.00,620.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="11" name="frame_000011" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="467.50,544.30;307.00,582.30" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="1067.80,592.80;1280.00,646.70" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="817.00,631.00;973.00,620.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="12" name="frame_000012" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="429.30,558.40;364.00,572.00;233.00,601.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="1124.50,605.80;1280.00,645.40" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="846.00,621.00;994.00,639.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="13" name="frame_000013" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="395.40,559.10;226.00,602.00;109.00,630.00" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="1195.50,626.00;1277.90,648.30" z_order="0">
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="820.00,626.00;978.00,659.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="14" name="frame_000014" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="374.70,565.55;231.00,601.50;62.00,638.65" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="768.20,584.00;839.60,648.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="915.00,706.00;1015.00,699.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="15" name="frame_000015" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="354.00,572.00;236.00,601.00;15.00,647.30" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="752.30,591.00;915.00,714.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="747.50,657.00;852.00,656.50" z_order="0">
+    </polyline>
+  </image>
+  <image id="16" name="frame_000016" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="319.80,579.20;252.00,603.00;16.80,655.20" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="707.65,573.00;799.00,664.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="580.00,608.00;689.00,614.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="17" name="frame_000017" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="280.85,587.70;246.95,599.60;190.50,616.45;21.40,655.40" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="978.10,571.30;1058.70,590.60" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="663.00,555.00;683.00,614.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="577.50,571.00;676.50,571.50" z_order="0">
+    </polyline>
+  </image>
+  <image id="18" name="frame_000018" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="241.90,596.20;129.00,629.90;26.00,655.60" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="663.00,555.00;683.00,614.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="575.00,534.00;664.00,529.00" z_order="0">
+    </polyline>
+  </image>
+  <image id="19" name="frame_000019" width="1280" height="720">
+    <polyline label="road_curb" source="manual" occluded="0" points="180.50,615.80;21.00,656.80" z_order="0">
+    </polyline>
+    <polyline label="road_curb" source="manual" occluded="0" points="1058.00,592.00;1276.20,644.20" z_order="0">
+    </polyline>
+    <polyline label="lane" source="file" occluded="0" points="663.00,555.00;683.00,614.00" z_order="0">
+      <attribute name="position">R1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline label="stop_line" source="file" occluded="0" points="605.00,532.00;683.00,533.00" z_order="0">
+    </polyline>
+  </image>
+</annotations>
