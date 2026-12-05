@@ -1,0 +1,1221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>2814160</id>
+      <name>clip421</name>
+      <size>20</size>
+      <mode>interpolation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-05 01:54:16.506475+00:00</created>
+      <updated>2026-12-05 02:15:05.626723+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>19</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4794585</id>
+          <start>0</start>
+          <stop>19</stop>
+          <url>https://app.cvat.ai/api/tasks/2814160/dataset/export/api/jobs/4799241</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>binh32</username>
+        <email>caoquybinh09@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>lane</name>
+          <color>#ffd400</color>
+          <type>polyline</type>
+          <attributes>
+            <attribute>
+              <name>position</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>L1</default_value>
+              <values>L1
+R1
+L2
+R2
+other</values>
+            </attribute>
+            <attribute>
+              <name>style</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>solid</default_value>
+              <values>solid
+dashed</values>
+            </attribute>
+            <attribute>
+              <name>color</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>white</default_value>
+              <values>white
+yellow
+other</values>
+            </attribute>
+            <attribute>
+              <name>kind</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>single</default_value>
+              <values>single
+double</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_curb</name>
+          <color>#ff7f0e</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>stop_line</name>
+          <color>#ffffff</color>
+          <type>polyline</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>crosswalk</name>
+          <color>#e377c2</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>drivable</name>
+          <color>#2ca02c</color>
+          <type>polygon</type>
+          <attributes>
+            <attribute>
+              <name>area_type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>direct</default_value>
+              <values>direct
+alternative</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_arrow</name>
+          <color>#17becf</color>
+          <type>polygon</type>
+          <attributes>
+            <attribute>
+              <name>direction</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>straight</default_value>
+              <values>straight
+left
+right
+straight_left
+straight_right
+u_turn
+other</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>road_text</name>
+          <color>#bcbd22</color>
+          <type>polygon</type>
+          <attributes>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_light</name>
+          <color>#d62728</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>color</name>
+              <mutable>True</mutable>
+              <input_type>select</input_type>
+              <default_value>unknown</default_value>
+              <values>red
+yellow
+green
+off
+unknown</values>
+            </attribute>
+            <attribute>
+              <name>type</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>vehicle</default_value>
+              <values>vehicle
+pedestrian
+beacon</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>traffic_sign</name>
+          <color>#1f77b4</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>group</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>prohibitory</default_value>
+              <values>prohibitory
+mandatory
+warning
+information
+supplementary
+other</values>
+            </attribute>
+          </attributes>
+        </label>
+      </labels>
+      <original_size>
+        <width>1280</width>
+        <height>720</height>
+      </original_size>
+      <source>clip_421.mp4</source>
+    </task>
+    <dumped>2026-12-05 02:24:00.331800+00:00</dumped>
+  </meta>
+  <track id="0" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="28.17" ytl="294.57" xbr="117.82" ybr="355.04" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="1" keyframe="1" outside="1" occluded="0" xtl="28.17" ytl="294.57" xbr="117.82" ybr="355.04" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="1" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="116.29" ytl="316.36" xbr="195.57" ybr="372.22" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="1" keyframe="1" outside="1" occluded="0" xtl="116.29" ytl="316.36" xbr="195.57" ybr="372.22" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="2" label="traffic_sign" source="manual">
+    <box frame="0" keyframe="1" outside="0" occluded="0" xtl="194.89" ytl="334.26" xbr="260.25" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="1" keyframe="1" outside="1" occluded="0" xtl="194.89" ytl="334.26" xbr="260.25" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="3" label="lane" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="362.15,567.44;398.27,586.08;402.93,633.84;367.98,695.59;337.69,713.07" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="1" keyframe="1" outside="1" occluded="0" points="362.15,567.44;398.27,586.08;402.93,633.84;367.98,695.59;337.69,713.07" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="4" label="road_curb" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="314.39,570.93;295.75,615.20;197.88,692.10;124.48,718.89" z_order="0">
+    </polyline>
+    <polyline frame="1" keyframe="1" outside="1" occluded="0" points="314.39,570.93;295.75,615.20;197.88,692.10;124.48,718.89" z_order="0">
+    </polyline>
+  </track>
+  <track id="5" label="lane" source="manual">
+    <polyline frame="0" keyframe="1" outside="0" occluded="0" points="644.10,607.05;724.48,631.51;803.71,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="1" keyframe="1" outside="1" occluded="0" points="644.10,607.05;724.48,631.51;803.71,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="6" label="traffic_sign" source="manual">
+    <box frame="1" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="7" label="traffic_sign" source="manual">
+    <box frame="1" keyframe="1" outside="0" occluded="0" xtl="120.06" ytl="315.67" xbr="197.66" ybr="370.45" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="1" occluded="0" xtl="120.06" ytl="315.67" xbr="197.66" ybr="370.45" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="8" label="traffic_sign" source="manual">
+    <box frame="1" keyframe="1" outside="0" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="2" keyframe="1" outside="1" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="9" label="road_curb" source="manual">
+    <polyline frame="1" keyframe="1" outside="0" occluded="0" points="283.50,598.25;264.85,642.52;166.99,719.42;165.40,720.00" z_order="0">
+    </polyline>
+    <polyline frame="2" keyframe="1" outside="1" occluded="0" points="283.50,598.25;264.85,642.52;166.99,719.42;165.40,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="10" label="lane" source="manual">
+    <polyline frame="1" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="2" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="11" label="lane" source="manual">
+    <polyline frame="1" keyframe="1" outside="0" occluded="0" points="649.92,617.53;726.81,622.19;782.74,700.25" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="2" keyframe="1" outside="1" occluded="0" points="649.92,617.53;726.81,622.19;782.74,700.25" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="12" label="traffic_sign" source="manual">
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="3" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="13" label="traffic_sign" source="manual">
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="3" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="14" label="traffic_sign" source="manual">
+    <box frame="2" keyframe="1" outside="0" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="3" keyframe="1" outside="1" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="15" label="road_curb" source="manual">
+    <polyline frame="2" keyframe="1" outside="0" occluded="0" points="289.32,588.93;270.68,633.20;172.82,710.10;145.69,720.00" z_order="0">
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="1" occluded="0" points="289.32,588.93;270.68,633.20;172.82,710.10;145.69,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="16" label="lane" source="manual">
+    <polyline frame="2" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="17" label="lane" source="manual">
+    <polyline frame="2" keyframe="1" outside="0" occluded="0" points="653.42,618.70;729.14,625.69;774.58,701.42" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="3" keyframe="1" outside="1" occluded="0" points="653.42,618.70;729.14,625.69;774.58,701.42" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="18" label="traffic_sign" source="manual">
+    <box frame="3" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="19" label="traffic_sign" source="manual">
+    <box frame="3" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="20" label="traffic_sign" source="manual">
+    <box frame="3" keyframe="1" outside="0" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="4" keyframe="1" outside="1" occluded="0" xtl="194.81" ytl="333.68" xbr="260.17" ybr="385.16" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="21" label="road_curb" source="manual">
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+    <polyline frame="4" keyframe="1" outside="1" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="22" label="lane" source="manual">
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="4" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="23" label="lane" source="manual">
+    <polyline frame="3" keyframe="1" outside="0" occluded="0" points="645.26,612.87;729.14,626.85;780.41,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="4" keyframe="1" outside="1" occluded="0" points="645.26,612.87;729.14,626.85;780.41,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="24" label="traffic_sign" source="manual">
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="25" label="traffic_sign" source="manual">
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="26" label="traffic_sign" source="manual">
+    <box frame="4" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="5" keyframe="1" outside="1" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="27" label="road_curb" source="manual">
+    <polyline frame="4" keyframe="1" outside="0" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+    <polyline frame="5" keyframe="1" outside="1" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="28" label="lane" source="manual">
+    <polyline frame="4" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="29" label="lane" source="manual">
+    <polyline frame="4" keyframe="1" outside="0" occluded="0" points="644.10,615.20;723.32,625.69;793.22,710.74" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="5" keyframe="1" outside="1" occluded="0" points="644.10,615.20;723.32,625.69;793.22,710.74" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="30" label="traffic_sign" source="manual">
+    <box frame="5" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="31" label="traffic_sign" source="manual">
+    <box frame="5" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="32" label="traffic_sign" source="manual">
+    <box frame="5" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="6" keyframe="1" outside="1" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="33" label="road_curb" source="manual">
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="1" occluded="0" points="278.84,598.25;260.19,642.52;162.33,719.42;160.74,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="34" label="lane" source="manual">
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="35" label="lane" source="manual">
+    <polyline frame="5" keyframe="1" outside="0" occluded="0" points="649.92,610.54;731.48,653.65;788.56,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="6" keyframe="1" outside="1" occluded="0" points="649.92,610.54;731.48,653.65;788.56,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="36" label="traffic_sign" source="manual">
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="7" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="37" label="traffic_sign" source="manual">
+    <box frame="6" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="7" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="38" label="road_curb" source="manual">
+    <polyline frame="6" keyframe="1" outside="0" occluded="0" points="278.83,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="7" keyframe="1" outside="1" occluded="0" points="278.83,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="39" label="lane" source="manual">
+    <polyline frame="6" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="7" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="40" label="lane" source="manual">
+    <polyline frame="6" keyframe="1" outside="0" occluded="0" points="640.60,612.87;723.32,630.35;794.39,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="7" keyframe="1" outside="1" occluded="0" points="640.60,612.87;723.32,630.35;794.39,708.41" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="41" label="traffic_sign" source="manual">
+    <box frame="7" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="42" label="traffic_sign" source="manual">
+    <box frame="7" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="8" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="43" label="road_curb" source="manual">
+    <polyline frame="7" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="8" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="44" label="lane" source="manual">
+    <polyline frame="7" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="8" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="45" label="lane" source="manual">
+    <polyline frame="7" keyframe="1" outside="0" occluded="0" points="655.75,614.04;724.48,617.53;797.88,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="8" keyframe="1" outside="1" occluded="0" points="655.75,614.04;724.48,617.53;797.88,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="46" label="traffic_sign" source="manual">
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="9" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="47" label="traffic_sign" source="manual">
+    <box frame="8" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="9" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="48" label="road_curb" source="manual">
+    <polyline frame="8" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="9" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="49" label="lane" source="manual">
+    <polyline frame="8" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="9" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="50" label="traffic_sign" source="manual">
+    <box frame="9" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="51" label="traffic_sign" source="manual">
+    <box frame="9" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="10" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="52" label="road_curb" source="manual">
+    <polyline frame="9" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="10" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="53" label="lane" source="manual">
+    <polyline frame="9" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="10" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="54" label="lane" source="manual">
+    <polyline frame="9" keyframe="1" outside="0" occluded="0" points="646.43,610.54;732.64,624.52;793.22,704.91" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="10" keyframe="1" outside="1" occluded="0" points="646.43,610.54;732.64,624.52;793.22,704.91" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="55" label="traffic_sign" source="manual">
+    <box frame="10" keyframe="1" outside="0" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="11" keyframe="1" outside="1" occluded="0" xtl="31.87" ytl="290.15" xbr="121.53" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="56" label="traffic_sign" source="manual">
+    <box frame="10" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="11" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="57" label="road_curb" source="manual">
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="11" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="58" label="lane" source="manual">
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="11" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="59" label="lane" source="manual">
+    <polyline frame="10" keyframe="1" outside="0" occluded="0" points="653.42,608.21;737.30,624.52;806.04,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="11" keyframe="1" outside="1" occluded="0" points="653.42,608.21;737.30,624.52;806.04,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="60" label="traffic_sign" source="manual">
+    <box frame="11" keyframe="1" outside="0" occluded="0" xtl="28.38" ytl="290.15" xbr="118.03" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="1" occluded="0" xtl="28.38" ytl="290.15" xbr="118.03" ybr="350.62" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="61" label="traffic_sign" source="manual">
+    <box frame="11" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="12" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="62" label="road_curb" source="manual">
+    <polyline frame="11" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="12" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="63" label="lane" source="manual">
+    <polyline frame="11" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="12" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="64" label="lane" source="manual">
+    <polyline frame="11" keyframe="1" outside="0" occluded="0" points="659.24,605.88;723.32,615.20;796.72,710.74" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="12" keyframe="1" outside="1" occluded="0" points="659.24,605.88;723.32,615.20;796.72,710.74" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="65" label="traffic_sign" source="manual">
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="13" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="66" label="traffic_sign" source="manual">
+    <box frame="12" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="13" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="67" label="road_curb" source="manual">
+    <polyline frame="12" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="13" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="68" label="lane" source="manual">
+    <polyline frame="12" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="13" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="69" label="lane" source="manual">
+    <polyline frame="12" keyframe="1" outside="0" occluded="0" points="667.40,589.57;748.95,653.65;806.04,718.89" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="13" keyframe="1" outside="1" occluded="0" points="667.40,589.57;748.95,653.65;806.04,718.89" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="70" label="traffic_sign" source="manual">
+    <box frame="13" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="14" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="71" label="traffic_sign" source="manual">
+    <box frame="13" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="14" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="72" label="road_curb" source="manual">
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="14" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="73" label="lane" source="manual">
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="14" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="74" label="lane" source="manual">
+    <polyline frame="13" keyframe="1" outside="0" occluded="0" points="666.23,586.08;737.30,639.67;792.06,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="14" keyframe="1" outside="1" occluded="0" points="666.23,586.08;737.30,639.67;792.06,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="75" label="traffic_sign" source="manual">
+    <box frame="14" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="15" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="76" label="traffic_sign" source="manual">
+    <box frame="14" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="15" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="77" label="road_curb" source="manual">
+    <polyline frame="14" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="15" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="78" label="lane" source="manual">
+    <polyline frame="14" keyframe="1" outside="0" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="15" keyframe="1" outside="1" occluded="0" points="362.14,566.80;398.25,585.44;402.91,633.20;367.96,694.95;337.67,712.43" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="79" label="lane" source="manual">
+    <polyline frame="14" keyframe="1" outside="0" occluded="0" points="652.25,588.41;737.30,630.35;802.54,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="15" keyframe="1" outside="1" occluded="0" points="652.25,588.41;737.30,630.35;802.54,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="80" label="traffic_sign" source="manual">
+    <box frame="15" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="81" label="traffic_sign" source="manual">
+    <box frame="15" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="82" label="traffic_sign" source="manual">
+    <box frame="15" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="16" keyframe="1" outside="1" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="83" label="road_curb" source="manual">
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="16" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="84" label="lane" source="manual">
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" points="359.81,565.63;395.92,584.27;400.58,632.04;365.63,693.79;335.34,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="16" keyframe="1" outside="1" occluded="0" points="359.81,565.63;395.92,584.27;400.58,632.04;365.63,693.79;335.34,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="85" label="lane" source="manual">
+    <polyline frame="15" keyframe="1" outside="0" occluded="0" points="651.09,593.07;739.63,623.36;809.53,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="16" keyframe="1" outside="1" occluded="0" points="651.09,593.07;739.63,623.36;809.53,714.23" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="86" label="traffic_sign" source="manual">
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="17" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="87" label="traffic_sign" source="manual">
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="17" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="88" label="traffic_sign" source="manual">
+    <box frame="16" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="17" keyframe="1" outside="1" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="89" label="road_curb" source="manual">
+    <polyline frame="16" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="17" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="90" label="lane" source="manual">
+    <polyline frame="16" keyframe="1" outside="0" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="17" keyframe="1" outside="1" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="91" label="lane" source="manual">
+    <polyline frame="16" keyframe="1" outside="0" occluded="0" points="654.58,587.24;723.32,608.21;815.36,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="17" keyframe="1" outside="1" occluded="0" points="654.58,587.24;723.32,608.21;815.36,715.40" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="92" label="traffic_sign" source="manual">
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="18" keyframe="1" outside="1" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="93" label="traffic_sign" source="manual">
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="18" keyframe="1" outside="1" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="94" label="traffic_sign" source="manual">
+    <box frame="17" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+    <box frame="18" keyframe="1" outside="1" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="95" label="road_curb" source="manual">
+    <polyline frame="17" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="1" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="96" label="lane" source="manual">
+    <polyline frame="17" keyframe="1" outside="0" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="1" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="97" label="lane" source="manual">
+    <polyline frame="17" keyframe="1" outside="0" occluded="0" points="648.76,584.91;726.81,611.71;807.20,709.57" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+    <polyline frame="18" keyframe="1" outside="1" occluded="0" points="648.76,584.91;726.81,611.71;807.20,709.57" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="98" label="traffic_sign" source="manual">
+    <box frame="18" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="99" label="traffic_sign" source="manual">
+    <box frame="18" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="100" label="road_curb" source="manual">
+    <polyline frame="18" keyframe="1" outside="0" occluded="0" points="278.84,597.09;260.19,641.36;162.33,718.25;157.54,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="101" label="lane" source="manual">
+    <polyline frame="18" keyframe="1" outside="0" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="102" label="lane" source="manual">
+    <polyline frame="18" keyframe="1" outside="0" occluded="0" points="653.42,588.41;727.98,611.71;807.20,717.73" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="103" label="traffic_sign" source="manual">
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="30.96" ytl="291.84" xbr="120.61" ybr="352.31" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="104" label="traffic_sign" source="manual">
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="122.17" ytl="316.85" xbr="199.78" ybr="371.64" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="105" label="traffic_sign" source="manual">
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="106" label="traffic_sign" source="manual">
+    <box frame="19" keyframe="1" outside="0" occluded="0" xtl="195.48" ytl="334.26" xbr="260.83" ybr="385.74" rotation="14.90" z_order="0">
+      <attribute name="group">prohibitory</attribute>
+    </box>
+  </track>
+  <track id="107" label="road_curb" source="manual">
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" points="280.00,597.09;261.36,641.36;163.50,718.25;158.71,720.00" z_order="0">
+    </polyline>
+  </track>
+  <track id="108" label="lane" source="manual">
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" points="364.47,565.63;400.58,584.27;405.24,632.04;370.29,693.79;340.00,711.26" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+  <track id="109" label="lane" source="manual">
+    <polyline frame="19" keyframe="1" outside="0" occluded="0" points="654.58,583.75;727.98,611.71;813.03,713.07" z_order="0">
+      <attribute name="position">L1</attribute>
+      <attribute name="style">solid</attribute>
+      <attribute name="color">white</attribute>
+      <attribute name="kind">single</attribute>
+    </polyline>
+  </track>
+</annotations>
