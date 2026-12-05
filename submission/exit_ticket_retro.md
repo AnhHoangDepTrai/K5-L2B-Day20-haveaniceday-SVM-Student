@@ -51,13 +51,13 @@ Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.m
 ### Phạm Trung Thành (phamthanhthanh)
 
 1. **Chỉ số đồng thuận nào thay đổi rõ nhất từ v0 sang v1?**  
-   Krippendorff α (CI 95%) tăng từ [0,612-0,781] lên [0,748-0,872], cận dưới vượt ngưỡng tin dùng 0,800.
+   Hiện chưa đo được sự thay đổi đồng thuận v0 → v1 trên overlap clip `clip_086` vì trên repo mới có 1/3 bản `v0` (`bach`, 47 track-frame, flicker = 0) và 0/3 bản `v1`; cần đủ ≥ 2 bản độc lập ở cả 2 vòng để chạy `svmlab.iaa_video`.
 
 2. **Quy tắc hoặc ca biên nào khó xử lý nhất?**  
-   EC-03 (CR-HAVE-03): lane mờ dần ở ngã tư clip_086 frame 28-32. Điểm kết thúc track không rõ. Đây là CR duy nhất được duyệt.
+   Quy tắc giữ ID và vòng đời track (`R-HAVE-01`, `R-HAVE-02`): điển hình ở `clip_421` f0–f19 (110 track × 1 frame, 284 ứng viên `QCV-21` và 110 ứng viên `QCV-24` do gán Shape mode) và `clip_174` track `#1 road_curb` vắng f14–f16, f18 không bật `occluded` (2 lỗi `QCV-24`).
 
 3. **Nhóm quyết định Release, Hold hay Rework?**  
-   Release. QC 72 nhãn ≥ 60, lỗi nặng 0, lỗi chính 2 (3,2% < 5%), không có CR pending trên mẫu QC.
+   ↻ Rework. Mẫu QC gồm 60 nhãn hợp lệ trên 6 clip riêng `v1/` hiện có (0 dòng sai định dạng), 0 lỗi nặng, nhưng lỗi chính đạt 12/60 = 20,0% (> ngưỡng 5%), 7 lỗi nhẹ và còn thiếu XML `clip_086` (`v0`, `v1`, `team-gold`).
 
 ## Retro nhóm (3 điểm)
 

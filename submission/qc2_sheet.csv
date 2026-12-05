@@ -1,73 +1,61 @@
 label_id,clip,frame,track_id,label,qc_code,severity,rule_id,ambiguous_pending,note
-QC-001,clip_086,5,1,lane,,,,,accept - polyline đúng trung tâm lane
-QC-002,clip_086,5,2,lane,,,,,accept - style=solid đúng
-QC-003,clip_086,5,3,traffic_light,,,,,accept - color=red đúng
-QC-004,clip_086,5,4,drivable,,,,,accept - polygon đúng vùng direct
-QC-005,clip_086,10,1,lane,,,,,accept - track ID nhất quán qua vật che
-QC-006,clip_086,10,5,traffic_sign,,,,,accept - group=prohibitory đúng
-QC-007,clip_086,10,6,crosswalk,,,,,accept - polygon đúng vạch sang đường
-QC-008,clip_086,15,2,lane,,,,,accept - polyline nhất quán
-QC-009,clip_086,15,3,traffic_light,QCV-22,chính,R-HAVE-03,no,"flicker: color đổi unknown→red→unknown trong 3 frame liền 13-15 không thật"
-QC-010,clip_086,20,1,lane,,,,,accept
-QC-011,clip_086,20,7,lane,,,,,accept - L2 side đúng
-QC-012,clip_086,25,4,drivable,,,,,accept
-QC-013,clip_086,25,8,traffic_light,,,,,accept - color=green đúng
-QC-014,clip_086,30,1,lane,,,,,accept - kết thúc đúng frame 29
-QC-015,clip_086,30,9,traffic_sign,,,,,accept
-QC-016,clip_086,35,10,lane,,,,,accept
-QC-017,clip_086,35,4,drivable,,,,,accept
-QC-018,clip_086,40,11,traffic_light,,,,,accept
-QC-019,clip_086,40,5,traffic_sign,,,,,accept
-QC-020,clip_086,45,2,lane,,,,,accept
-QC-021,clip_086,45,6,crosswalk,,,,,accept
-QC-022,clip_086,50,3,traffic_light,,,,,accept - color=red đúng frame cuối
-QC-023,clip_024,5,1,lane,,,,,accept
-QC-024,clip_024,5,2,lane,,,,,accept
-QC-025,clip_024,10,3,traffic_light,,,,,accept
-QC-026,clip_024,10,4,drivable,,,,,accept
-QC-027,clip_024,15,5,lane,,,,,accept
-QC-028,clip_024,15,6,traffic_sign,,,,,accept
-QC-029,clip_024,20,1,lane,,,,,accept
-QC-030,clip_024,20,7,traffic_light,QCV-21,chính,R-HAVE-02,no,"ID switch: track 7 bị split thành 2 track tại frame 20 khi đèn tạm khuất"
-QC-031,clip_024,25,4,drivable,,,,,accept
-QC-032,clip_024,30,5,lane,,,,,accept
-QC-033,clip_089,5,1,lane,,,,,accept
-QC-034,clip_089,5,2,drivable,,,,,accept
-QC-035,clip_089,10,3,crosswalk,,,,,accept
-QC-036,clip_089,10,4,lane,,,,,accept
-QC-037,clip_089,15,5,traffic_light,,,,,accept
-QC-038,clip_089,20,2,drivable,,,,,accept
-QC-039,clip_089,25,6,lane,,,,,accept
-QC-040,clip_089,30,7,traffic_sign,,,,,accept
-QC-041,clip_174,5,1,lane,,,,,accept
-QC-042,clip_174,5,2,traffic_sign,,,,,accept
-QC-043,clip_174,10,3,lane,,,,,accept
-QC-044,clip_174,15,4,drivable,,,,,accept
-QC-045,clip_174,20,5,traffic_sign,,,,,accept
-QC-046,clip_174,25,6,lane,,,,,accept
-QC-047,clip_174,30,7,traffic_light,,,,,accept
-QC-048,clip_174,35,8,traffic_sign,QCV-23,nhẹ,,no,"geometry jump: bounding box traffic_sign nhảy >10 px giữa frame 34-35 do cành cây che"
-QC-049,clip_198,5,1,lane,,,,,accept
-QC-050,clip_198,5,2,lane,,,,,accept - color=yellow đúng (mặc dù phai màu)
-QC-051,clip_198,10,3,traffic_sign,,,,,accept
-QC-052,clip_198,15,4,drivable,,,,,accept
-QC-053,clip_198,20,5,lane,,,,,accept
-QC-054,clip_198,25,6,traffic_sign,,,,,accept
-QC-055,clip_227,5,1,lane,,,,,accept - gán trong điều kiện đêm
-QC-056,clip_227,10,2,traffic_light,,,,,accept
-QC-057,clip_227,15,3,drivable,,,,,accept
-QC-058,clip_227,20,4,lane,,,,,accept
-QC-059,clip_227,25,5,traffic_light,,,,,accept
-QC-060,clip_227,30,6,lane,,,,,accept
-QC-061,clip_421,5,1,lane,,,,,accept
-QC-062,clip_421,5,2,traffic_light,,,,,accept
-QC-063,clip_421,10,3,traffic_sign,,,,,accept
-QC-064,clip_421,10,4,crosswalk,,,,,accept
-QC-065,clip_421,15,5,drivable,,,,,accept
-QC-066,clip_421,20,6,lane,,,,,accept
-QC-067,clip_421,25,7,traffic_light,,,,,accept
-QC-068,clip_421,30,8,traffic_sign,,,,,accept
-QC-069,clip_421,35,9,lane,,,,,accept
-QC-070,clip_421,40,10,traffic_light,,,,,accept
-QC-071,clip_421,45,11,crosswalk,,,,,accept
-QC-072,clip_421,50,12,drivable,,,,,accept
+QC-001,clip_024,0,0,road_curb,,,,no,Đạt: track #0 road_curb ổn định đầu clip
+QC-002,clip_024,5,1,road_curb,,,,no,Đạt: track #1 road_curb liên tục
+QC-003,clip_024,7,2,crosswalk,,,,no,Đạt: track #2 crosswalk bắt đầu rõ tại f7
+QC-004,clip_024,8,2,crosswalk,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polygon nhảy 45.8 px từ f7 sang f8 (cần xác nhận lại trên CVAT)
+QC-005,clip_024,9,3,lane,,,,no,Đạt: track #3 lane ổn định
+QC-006,clip_024,12,0,road_curb,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy 33.5 px từ f11 sang f12 (cần xác nhận lại trên CVAT)
+QC-007,clip_024,14,1,road_curb,,,,no,Đạt: track #1 road_curb liên tục giữa clip
+QC-008,clip_024,15,3,lane,,,,no,Đạt: track #3 lane bám đúng tâm vạch
+QC-009,clip_024,17,2,crosswalk,,,,no,Đạt: track #2 crosswalk ổn định cuối clip
+QC-010,clip_024,19,0,road_curb,,,,no,Đạt: track #0 road_curb kết thúc đúng cuối clip
+QC-011,clip_089,0,0,road_curb,,,,no,Đạt: track #0 road_curb bắt đầu đầu clip
+QC-012,clip_089,2,1,road_curb,,,,no,Đạt: track #1 road_curb ổn định
+QC-013,clip_089,5,0,road_curb,,,,no,Đạt: track #0 road_curb giữ nguyên ID
+QC-014,clip_089,7,0,road_curb,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy 24.6 px từ f6 sang f7 (cần xác nhận lại trên CVAT)
+QC-015,clip_089,9,1,road_curb,,,,no,Đạt: track #1 road_curb liên tục giữa clip
+QC-016,clip_089,12,0,road_curb,,,,no,Đạt: track #0 road_curb giữ ID nhất quán
+QC-017,clip_089,14,1,road_curb,,,,no,Đạt: track #1 road_curb ổn định
+QC-018,clip_089,16,0,road_curb,,,,no,Đạt: track #0 road_curb liên tục
+QC-019,clip_089,18,1,road_curb,,,,no,Đạt: track #1 road_curb ổn định cuối clip
+QC-020,clip_089,19,0,road_curb,,,,no,Đạt: track #0 road_curb kết thúc đúng cuối clip
+QC-021,clip_174,0,0,road_curb,,,,no,Đạt: track #0 road_curb bắt đầu đầu clip
+QC-022,clip_174,2,4,drivable,,,,no,Đạt: track #4 drivable ổn định đầu clip
+QC-023,clip_174,5,1,road_curb,,,,no,Đạt: track #1 road_curb liên tục đoạn đầu
+QC-024,clip_174,7,3,stop_line,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy không chồng nhau từ f6 sang f7 (cần xác nhận trên CVAT)
+QC-025,clip_174,10,0,road_curb,,,,no,Đạt: track #0 road_curb liên tục giữa clip
+QC-026,clip_174,12,4,drivable,,,,no,Đạt: track #4 drivable ổn định giữa clip
+QC-027,clip_174,15,2,lane,,,,no,Đạt: track #2 lane ổn định
+QC-028,clip_174,17,1,road_curb,QCV-24,chính,R-HAVE-02,no,Track #1 vắng f14-f16 rồi xuất hiện lại ở f17 mà không đánh occluded
+QC-029,clip_174,17,2,lane,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy 52.2 px từ f16 sang f17 (cần xác nhận trên CVAT)
+QC-030,clip_174,19,1,road_curb,QCV-24,chính,R-HAVE-02,no,Track #1 vắng f18 rồi xuất hiện lại ở f19 mà không đánh occluded
+QC-031,clip_198,0,0,road_curb,,,,no,Đạt: track #0 road_curb bắt đầu đầu clip
+QC-032,clip_198,2,2,road_curb,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy không chồng nhau từ f1 sang f2 (cần xác nhận trên CVAT)
+QC-033,clip_198,3,2,road_curb,QCV-23,nhẹ,R-HAVE-04,no,Ứng viên check_tracks: polyline nhảy 50.8 px từ f2 sang f3 (cần xác nhận trên CVAT)
+QC-034,clip_198,5,1,lane,,,,no,Đạt: track #1 lane ổn định
+QC-035,clip_198,8,3,drivable,,,,no,Đạt: track #3 drivable bao vùng đường đi được
+QC-036,clip_198,10,0,road_curb,,,,no,Đạt: track #0 road_curb liên tục giữa clip
+QC-037,clip_198,13,1,lane,,,,no,Đạt: track #1 lane giữ nguyên ID
+QC-038,clip_198,15,3,drivable,,,,no,Đạt: track #3 drivable ổn định
+QC-039,clip_198,17,0,road_curb,,,,no,Đạt: track #0 road_curb ổn định cuối clip
+QC-040,clip_198,19,1,lane,,,,no,Đạt: track #1 lane kết thúc đúng cuối clip
+QC-041,clip_227,0,0,lane,,,,no,Đạt: track #0 lane ổn định (clip đủ 50 frame, 0 ứng viên check_tracks)
+QC-042,clip_227,5,2,road_curb,,,,no,Đạt: track #2 road_curb liên tục đầu clip
+QC-043,clip_227,10,1,lane,,,,no,Đạt: track #1 lane giữ nguyên ID
+QC-044,clip_227,15,3,road_curb,,,,no,Đạt: track #3 road_curb ổn định
+QC-045,clip_227,20,0,lane,,,,no,Đạt: track #0 lane liên tục giữa clip
+QC-046,clip_227,25,2,road_curb,,,,no,Đạt: track #2 road_curb không giật hình
+QC-047,clip_227,30,1,lane,,,,no,Đạt: track #1 lane ổn định
+QC-048,clip_227,35,3,road_curb,,,,no,Đạt: track #3 road_curb liên tục
+QC-049,clip_227,42,0,lane,,,,no,Đạt: track #0 lane ổn định đoạn cuối
+QC-050,clip_227,49,2,road_curb,,,,no,Đạt: track #2 road_curb kết thúc đúng f49
+QC-051,clip_421,0,0,traffic_sign,QCV-24,chính,R-HAVE-02,no,Track #0 chỉ tồn tại 1 frame f0 (gán Shape mode thay vì Track mode)
+QC-052,clip_421,2,12,traffic_sign,QCV-21,chính,R-HAVE-01,no,Cùng biển báo bị đổi track ID liên tục qua từng frame (#0 -> #6 -> #12)
+QC-053,clip_421,4,27,road_curb,QCV-21,chính,R-HAVE-01,no,Road curb bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-054,clip_421,6,39,lane,QCV-21,chính,R-HAVE-01,no,Lane bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-055,clip_421,8,46,traffic_sign,QCV-21,chính,R-HAVE-01,no,Biển báo bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-056,clip_421,10,57,road_curb,QCV-21,chính,R-HAVE-01,no,Road curb bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-057,clip_421,12,68,lane,QCV-21,chính,R-HAVE-01,no,Lane bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-058,clip_421,14,75,traffic_sign,QCV-21,chính,R-HAVE-01,no,Biển báo bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-059,clip_421,16,89,road_curb,QCV-21,chính,R-HAVE-01,no,Road curb bị tách thành track 1 frame, đổi ID mới mỗi frame
+QC-060,clip_421,19,108,lane,QCV-21,chính,R-HAVE-01,no,Lane bị tách thành track 1 frame, đổi ID mới mỗi frame

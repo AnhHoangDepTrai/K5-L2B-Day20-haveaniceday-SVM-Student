@@ -1,7 +1,7 @@
 # Memo quyết định (5 dòng)
 
-Nhóm: HAVEANICEDAY · Guideline: v1 · Ngày: 04/12/2024
-Mẫu kiểm: 72 nhãn (≥ 60) · lỗi nặng: 0 · lỗi chính: 3,2% · lỗi nhẹ: 2
-Đồng thuận (overlap clip): F1 0,78 → 0,86, kappa 0,65 → 0,82, α 0,703 (CI 0,612-0,781) → 0,815 (CI 0,748-0,872), ID switch/100 track-frame 2,8 → 0,9
-Quyết định: ✓ Release — lý do: 0 lỗi nặng, lỗi chính 3,2% < 5%, đồng thuận v1 đạt kappa ≥ 0,8 và α ≥ 0,8
-Rủi ro còn lại: Chỉ 1/7 clip trong điều kiện ánh sáng yếu (ban đêm/tối); độ bao phủ crosswalk thấp (xuất hiện trong 2/7 clip bắt buộc)
+Nhóm: HAVEANICEDAY · Guideline: v1 · Ngày: 05/12/2026
+Mẫu kiểm: 60 nhãn (≥ 60, trên 6/6 clip riêng v1 hiện có) · lỗi nặng: 0 · lỗi chính: 20,0% (12/60) · lỗi nhẹ: 7
+Đồng thuận (overlap clip `clip_086`): chưa đo được v0 → v1 (mới có 1/3 XML v0 của `bach`, 0/3 XML v1 và chưa có `team-gold`)
+Quyết định: ↻ Rework — lý do: tỷ lệ lỗi chính 12/60 = 20,0% > 5% (10 lỗi QCV-21/QCV-24 tại `clip_421` do tách 110 track × 1 frame; 2 lỗi QCV-24 tại `clip_174` track `#1`) và còn thiếu XML `clip_086` (`v0`, `v1`, `team-gold`)
+Rủi ro còn lại: 2/7 clip ban đêm (`clip_086`, `clip_227`), 1/7 clip chạng vạng (`clip_198`), 2/7 clip cầu đô thị (`clip_089`, `clip_421`); 6/7 XML hiện ở quy cách 20 frame (chỉ `clip_227` đủ 50 frame)
