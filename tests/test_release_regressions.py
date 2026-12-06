@@ -323,7 +323,7 @@ class ReleaseRegressionTests(unittest.TestCase):
         with self.assertRaises(CvatFormatError):
             cvat_video.require_same_clip(paths, [cvat_video.load(p) for p in paths])
 
-    def test_submission_flags_wrong_session_and_half_length_export(self):
+    def test_submission_flags_wrong_session_and_non_20_frame_export(self):
         pool = session.load_pool("9")
         a = session.assign("N03", "TEST", pool)
         sub = self.root / "submission"
@@ -332,11 +332,11 @@ class ReleaseRegressionTests(unittest.TestCase):
         (sub / "session.md").write_text(session.assignment_markdown(session.assign("N04", "OTHER", pool)),
                                         encoding="utf-8")
         clip = a["private"][0]
-        write(Video(clip, 1280, 720, 25), export / f"N03_{clip}_an.xml")
+        write(Video(clip, 1280, 720, 50), export / f"N03_{clip}_an.xml")
         md, problems = session.verify_submission(a, sub, None, pool)
         self.assertGreater(problems, 0)
         self.assertIn("session.md không khớp", md)
-        self.assertIn("25/50 frame", md)
+        self.assertIn("50/20 frame", md)
 
     def test_gold_report_detects_changed_xml_even_if_scores_are_unchanged(self):
         gold, annotator = map(Path, self.exports("N03_clip_01_team-gold.xml", "N03_clip_01_an.xml", "clip_01", "clip_01"))
@@ -470,5 +470,5 @@ class ReleaseRegressionTests(unittest.TestCase):
                   ["ffprobe"], 0, stdout="5\n", stderr="")),
               redirect_stderr(stderr)):
             self.assertEqual(make_clips.main(["cut", "blurred.mp4", "--start", "10", "--out", str(out)]), 2)
-        self.assertIn("5/50 frame", stderr.getvalue())
+        self.assertIn("5/20 frame", stderr.getvalue())
         self.assertEqual(out.read_bytes(), b"old clip")

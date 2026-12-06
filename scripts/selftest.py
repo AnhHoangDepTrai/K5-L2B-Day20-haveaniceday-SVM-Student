@@ -48,8 +48,8 @@ def known_answers() -> None:
          gold_compare.f1_points(0.5) == 0 and gold_compare.f1_points(0.85) == 15
          and abs(gold_compare.f1_points(0.675) - 7.5) < 1e-9)
     cmd = make_clips.cut_cmd("blurred.mp4", 80, "clip_01.mp4")
-    kiem("Lệnh ffmpeg cắt clip khớp lab (10 s, fps=5, 1280, -an, crf 20)",
-         cmd[cmd.index("-t") + 1] == "10" and "fps=5,scale=1280:-2" in cmd and "-an" in cmd
+    kiem("Lệnh ffmpeg cắt clip khớp lab (4 s, fps=5, 1280, -an, crf 20)",
+         cmd[cmd.index("-t") + 1] == "4" and "fps=5,scale=1280:-2" in cmd and "-an" in cmd
          and cmd[cmd.index("-crf") + 1] == "20", " ".join(cmd))
 
 

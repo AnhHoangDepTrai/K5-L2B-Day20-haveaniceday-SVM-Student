@@ -42,7 +42,7 @@ Kappa / α attributes: traffic_light.color, lane.style, lane.color, traffic_sign
 
 ## Facts the scripts implement
 
-- Clips: 10 s, 5 fps, 50 frames, 1280 px wide, no audio. Export format: CVAT for video 1.1, file name `team_clip_annotator.xml`.
+- Clips: 4 s, 5 fps, 20 frames, 1280 px wide, no audio. Export format: CVAT for video 1.1, file name `team_clip_annotator.xml`.
 - Matching: box/polygon IoU ≥ 0.5 with Hungarian assignment; polyline matched at mean deviation ≤ 20 px, "good" at ≤ 5 px.
 - Cohen's kappa ≥ 0.8 good, < 0.6 rule needs fixing.
 - Krippendorff α (nominal, 95% bootstrap CI, seed 20): ≥ 0.800 trust, 0.667–0.800 exploratory only, < 0.667 do not use.

@@ -18,7 +18,7 @@ Làm cá nhân thì nộp fork của riêng bạn, tên `K5-<Level>-DAY20-<MaCaN
 | `guideline_v0.pdf`, `guideline_v1.pdf` | Guideline có Rule ID. Viết v0 tối đa một trang theo [mẫu v0](templates/guideline_v0.md), rồi lưu v0 và v1 thành hai PDF riêng. |
 | `changelog.md` | Các thay đổi đã duyệt từ v0 sang v1, mỗi dòng có CR ID. Nếu chưa áp dụng CR nào, ghi `Chưa áp dụng thay đổi`. Dùng [mẫu changelog](templates/changelog.md). |
 | `cvat_export/v0/` | Bản xuất độc lập của từng annotator trên overlap clip, trước khi trao đổi ở Task 5. |
-| `cvat_export/v1/` | Một XML cuối cho mỗi clip riêng, từng bản độc lập trên overlap clip và bản `team-gold` đã phân xử. Xuất đủ 50 frame trên mỗi clip. Clip stretch được phân là tùy chọn. |
+| `cvat_export/v1/` | Một XML cuối cho mỗi clip riêng, từng bản độc lập trên overlap clip và bản `team-gold` đã phân xử. Xuất đủ 20 frame trên mỗi clip. Clip stretch được phân là tùy chọn. |
 | `iaa_report.md` | Báo cáo hai vòng tạo bằng lệnh `iaa_video … --v1 …` bên dưới. Ghi tối đa ba bất đồng kèm clip/frame vào mục **Phân tích bất đồng**. Nếu thấy ít hơn ba ca, ghi số ca thực tế. |
 | `prelabel_report.md`, `prelabel/` | Ghi nguồn pre-label, ID track đã review, tỷ lệ accept/edit/delete và số track missed. Chọn tối đa 3 ví dụ missed để giải thích. Lưu XML gốc và XML đã sửa trong `prelabel/`. |
 | `edge_cases.csv` | Ít nhất 5 ca (làm cá nhân: 3 ca) có clip, frame và Rule ID. Dùng [mẫu edge case](templates/edge_cases.csv). |

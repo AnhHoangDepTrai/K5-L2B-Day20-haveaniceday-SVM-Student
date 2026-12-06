@@ -1,4 +1,4 @@
-"""Công cụ của coach: probe video đã làm mờ, dựng contact sheet để chọn đoạn, cắt clip 10 s ở 5 fps.
+"""Công cụ của coach: probe video đã làm mờ, dựng contact sheet để chọn đoạn, cắt clip 4 s ở 5 fps.
 
 Học viên không cần chạy file này: coach upload pool clip đã cắt để học viên tải trước buổi;
 session code đầu buổi quyết định nhóm gán clip nào (svmlab/session.py).
@@ -12,7 +12,7 @@ Chạy:
     thêm --dry-run để chỉ in lệnh ffmpeg, không chạy.
 
 Lệnh cắt khớp lab:
-    ffmpeg -ss START -t 10 -i blurred.mp4 -vf "fps=5,scale=1280:-2" -an -c:v libx264 -crf 20 clip_01.mp4
+    ffmpeg -ss START -t 4 -i blurred.mp4 -vf "fps=5,scale=1280:-2" -an -c:v libx264 -crf 20 clip_01.mp4
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-CLIP_SECONDS = 10
+CLIP_SECONDS = 4
 FPS = 5
 WIDTH = 1280
 CRF = 20
@@ -118,7 +118,7 @@ def cut_clip(src: str, start: float, destination: Path, dry: bool) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Probe, contact sheet và cắt clip 10 s ở 5 fps (coach).")
+    ap = argparse.ArgumentParser(description="Probe, contact sheet và cắt clip 4 s ở 5 fps (coach).")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("probe")
     p.add_argument("src")

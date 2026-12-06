@@ -1,6 +1,6 @@
 # Lab Day 20 — tóm tắt nhiệm vụ (bản cho học viên)
 
-Buổi 240′, 14:00–18:00. Nhóm 4–5 người, hoặc cá nhân (`--solo`: 1 overlap + 3 clip riêng, ghép nhóm đối chiếu 2–3 người để đo IAA/gold). Mỗi nhóm: 1 overlap clip + 6 clip riêng (10 s, 5 fps, gán mọi frame).
+Buổi 240′, 14:00–18:00. Nhóm 4–5 người, hoặc cá nhân (`--solo`: 1 overlap + 3 clip riêng, ghép nhóm đối chiếu 2–3 người để đo IAA/gold). Mỗi nhóm: 1 overlap clip + 6 clip riêng (4 s, 5 fps, 20 frame, gán mọi frame).
 Tải pool và danh sách `pool.txt` trước buổi. Đầu buổi Coach đọc mã phiên, nhóm làm theo [hướng dẫn phân clip](../README.md#đầu-buổi-phân-clip-theo-session-code) để tạo `submission/session.md`.
 Lab không dạy lại taxonomy hay QCVN 41; trọng tâm là quy trình nhóm: thống nhất quy tắc, đo đồng thuận,
 đổi quy tắc có kiểm soát, bàn giao bằng số liệu.
@@ -59,7 +59,7 @@ Vòng 2 giữ cùng người gán overlap clip và cùng bí danh để so đư�
 
 ### Task 6 · Tạo team-gold
 
-1. Sau khi lưu các bản v1 độc lập, Reviewer tạo **task mới** trong cùng project, dùng đúng overlap clip và toàn bộ 50 frame.
+1. Sau khi lưu các bản v1 độc lập, Reviewer tạo **task mới** trong cùng project, dùng đúng overlap clip và toàn bộ 20 frame.
 2. Trong task mới, chọn **Actions → Upload annotations**, định dạng **CVAT for video 1.1**, rồi nhập một XML v1 làm bản khởi đầu. [Hướng dẫn nhập nhãn của CVAT](https://docs.cvat.ai/docs/dataset_management/import-datasets/#uploading-annotations-to-a-task)
 3. Mở các bản v1 độc lập ở cùng frame. Reviewer đối chiếu theo rule đang áp dụng, sửa bản khởi đầu và ghi các bất đồng quan trọng vào `edge_cases.csv`, kèm clip/frame, Rule ID và lý do chọn nhãn cuối. Giữ nguyên các task v1 độc lập để chấm IAA và F1.
 4. Lưu task phân xử rồi export thành `team_clip_team-gold.xml` trong `submission/cvat_export/v1/`. Dùng XML này làm nguồn QC cho overlap clip. Dùng `gold_compare --gold` để so từng XML v1 độc lập với team-gold và lưu `submission/gold_report.md`. [Lệnh và cách nộp](../SUBMISSION.md#3-kiểm-trước-khi-nộp) · [Rubric](../Rubric.md)

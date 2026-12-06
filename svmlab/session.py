@@ -284,7 +284,7 @@ def verify_submission(a: dict, root: Path, after: datetime | None, pool: list[st
 
     export_root = root / "cvat_export"
     paths = sorted(p for p in export_root.rglob("*") if p.is_file() and p.suffix.casefold() == ".xml")
-    rows = verify(a, list(map(str, paths)), after, pool, expected_frames=50)
+    rows = verify(a, list(map(str, paths)), after, pool, expected_frames=20)
     overlap = {"v0": set(), "v1": set()}
     overlap_paths: dict[str, list[str]] = {"v0": [], "v1": []}
     gold_paths = []
