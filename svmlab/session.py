@@ -176,7 +176,7 @@ def parse_after(text: str) -> datetime:
 
 
 def verify(a: dict, files: list[str], after: datetime | None = None, pool: list[str] | None = None,
-           *, expected_frames: int | None = None) -> list[dict]:
+           *, minimum_frames: int | None = None) -> list[dict]:
     """Dò tên clip trên cả pool (để clip_01_extra không bị nhận nhầm là clip_01), rồi mới kiểm có được phân không."""
     allowed = [a["overlap"], *a["private"], *a["stretch"]]
     names = sorted(set(pool or []) | set(allowed))
@@ -190,8 +190,8 @@ def verify(a: dict, files: list[str], after: datetime | None = None, pool: list[
             row["problems"].append(f"không đọc được ({exc})")
             rows.append(row)
             continue
-        if expected_frames is not None and video.n_frames != expected_frames:
-            row["problems"].append(f"XML có {video.n_frames}/{expected_frames} frame. Xuất lại toàn bộ clip.")
+        if minimum_frames is not None and video.n_frames < minimum_frames:
+            row["problems"].append(f"XML có {video.n_frames} frame; cần ít nhất {minimum_frames} frame.")
         task_clip = clip_of(video.source_clip, names) or clip_of(video.name, names)
         file_clip = clip_of(Path(f).stem, names)
         if task_clip and file_clip and task_clip != file_clip:
@@ -284,7 +284,7 @@ def verify_submission(a: dict, root: Path, after: datetime | None, pool: list[st
 
     export_root = root / "cvat_export"
     paths = sorted(p for p in export_root.rglob("*") if p.is_file() and p.suffix.casefold() == ".xml")
-    rows = verify(a, list(map(str, paths)), after, pool, expected_frames=20)
+    rows = verify(a, list(map(str, paths)), after, pool, minimum_frames=20)
     overlap = {"v0": set(), "v1": set()}
     overlap_paths: dict[str, list[str]] = {"v0": [], "v1": []}
     gold_paths = []

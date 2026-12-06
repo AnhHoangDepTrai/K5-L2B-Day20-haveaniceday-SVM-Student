@@ -323,7 +323,7 @@ class ReleaseRegressionTests(unittest.TestCase):
         with self.assertRaises(CvatFormatError):
             cvat_video.require_same_clip(paths, [cvat_video.load(p) for p in paths])
 
-    def test_submission_flags_wrong_session_and_non_20_frame_export(self):
+    def test_submission_flags_wrong_session_and_under_20_frame_export(self):
         pool = session.load_pool("9")
         a = session.assign("N03", "TEST", pool)
         sub = self.root / "submission"
@@ -332,11 +332,21 @@ class ReleaseRegressionTests(unittest.TestCase):
         (sub / "session.md").write_text(session.assignment_markdown(session.assign("N04", "OTHER", pool)),
                                         encoding="utf-8")
         clip = a["private"][0]
-        write(Video(clip, 1280, 720, 50), export / f"N03_{clip}_an.xml")
+        write(Video(clip, 1280, 720, 19), export / f"N03_{clip}_an.xml")
         md, problems = session.verify_submission(a, sub, None, pool)
         self.assertGreater(problems, 0)
         self.assertIn("session.md không khớp", md)
-        self.assertIn("50/20 frame", md)
+        self.assertIn("cần ít nhất 20 frame", md)
+
+    def test_session_accepts_exports_longer_than_20_frames(self):
+        pool = session.load_pool("9")
+        a = session.assign("N03", "TEST", pool)
+        clip = a["private"][0]
+        export = self.root / f"N03_{clip}_an.xml"
+        write(Video(clip, 1280, 720, 50), export)
+
+        rows, = session.verify(a, [str(export)], pool=pool, minimum_frames=20)
+        self.assertFalse(any("frame" in problem for problem in rows["problems"]))
 
     def test_gold_report_detects_changed_xml_even_if_scores_are_unchanged(self):
         gold, annotator = map(Path, self.exports("N03_clip_01_team-gold.xml", "N03_clip_01_an.xml", "clip_01", "clip_01"))
