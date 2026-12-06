@@ -1,8 +1,9 @@
+
 # Exit ticket và retro · Day 20
 
 Nếu Coach thu trong repo, sao chép mẫu vào `submission/exit_ticket_retro.md`. Mỗi thành viên điền phần tự chấm dưới tên tài khoản GitHub của mình. Nhóm trả lời retro một lần. Nếu Coach phát form, dùng câu hỏi và nơi nộp do Coach cung cấp.
 
-## Tự chấm (7 điểm)
+## Tự chấm (8 điểm)
 
 ### Đỗ Anh Hoàng (doanhhoang)
 
